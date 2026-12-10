@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Katlin’s Bach Weekend · Cabo San Lucas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&amp;family=Over+the+Rainbow&amp;family=Gilda+Display&amp;display=swap" rel="stylesheet">
+<style>
+  /* ── Palette. Five inputs; every other token is mixed from them. ── */
+  :root {
+    --primary-main: #ffe5f0;
+    --secondary-main: #920d25;
+    --accent-main: #e89eb5;
+    --background-default: #fbf7ee;
+    --primary-contrast: #ffffff;
+
+    --primary-light: color-mix(in srgb, var(--primary-main) 88%, var(--secondary-main));
+    --primary-dark: color-mix(in srgb, var(--primary-main) 78%, var(--secondary-main));
+    --secondary-light: color-mix(in srgb, var(--secondary-main) 82%, var(--background-default));
+    --accent-light: color-mix(in srgb, var(--accent-main) 34%, var(--background-default));
+    --background-paper: var(--primary-contrast);
+    --background-frame: color-mix(in srgb, var(--background-default) 84%, var(--secondary-main));
+    --text-primary: var(--secondary-main);
+    --text-secondary: color-mix(in srgb, var(--secondary-main) 84%, var(--background-default));
+    --text-disabled: color-mix(in srgb, var(--secondary-main) 48%, var(--background-default));
+    --divider: color-mix(in srgb, var(--secondary-main) 24%, var(--background-default));
+    --surface-stripe-a: color-mix(in srgb, var(--secondary-main) 13%, var(--background-default));
+    /* v3: deeper pink for script labels (readable on cream and pink), and the striped wallpaper */
+    --accent-ink: #b05473;
+    --stripe: clamp(34px, 5.86vw, 80px);
+    --stripes: repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary-main) 75%, transparent) 0 var(--stripe), transparent var(--stripe) calc(var(--stripe) * 2));
+    --surface-stripe-b: color-mix(in srgb, var(--secondary-main) 6%, var(--background-default));
+  }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--background-default); overflow-x: hidden; }
+  a { color: var(--accent-main); text-decoration: none; }
+  a:hover { color: var(--secondary-main); }
+  @keyframes sway { 0% { transform: rotate(-1.4deg) } 100% { transform: rotate(1.9deg) } }
+  @keyframes swaySoft { 0% { transform: rotate(1.2deg) } 100% { transform: rotate(-1.6deg) } }
+  @keyframes draw { from { clip-path: inset(0 100% -14% 0) } to { clip-path: inset(0 -2% -14% 0) } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(34px) } to { opacity: 1; transform: none } }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes glide {
+    0%   { transform: translate3d(-16vw, 0, 0) }
+    25%  { transform: translate3d(15vw, -2.2vh, 0) }
+    50%  { transform: translate3d(48vw, 1.4vh, 0) }
+    75%  { transform: translate3d(80vw, -1.6vh, 0) }
+    100% { transform: translate3d(116vw, 0.6vh, 0) }
+  }
+  @keyframes wingsUp { 0%, 46% { opacity: 1 } 47%, 100% { opacity: 0 } }
+  @keyframes wingsDown { 0%, 46% { opacity: 0 } 47%, 100% { opacity: 1 } }
+  @keyframes stampIn {
+    0% { opacity: 0; transform: rotate(-16deg) scale(1.5) }
+    62% { opacity: 0.95; transform: rotate(-7deg) scale(0.97) }
+    100% { opacity: 0.85; transform: rotate(-7deg) scale(1) }
+  }
+  @keyframes ticketIn {
+    0% { opacity: 0; transform: translateX(-26px) rotate(-16deg) }
+    100% { opacity: 1; transform: translateX(0) rotate(-8deg) }
+  }
+  @keyframes floatCircle {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) }
+    25%  { transform: translate3d(5px, -4px, 0) rotate(0.5deg) }
+    50%  { transform: translate3d(0, -8px, 0) rotate(0deg) }
+    75%  { transform: translate3d(-5px, -4px, 0) rotate(-0.5deg) }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg) }
+  }
+  /* Itinerary: on phones each row stacks; the column headings hide and "Wear ·" labels appear */
+  .itin-wear-label { display: none; }
+  @media (max-width: 760px) { .goodbye { grid-template-columns: 1fr !important; } }
+  /* Theme Night rows: soft pink highlight, text stays lined up with the other rows */
+  .itin-row.itin-night { background: var(--primary-main); border-radius: 14px; border-bottom-color: transparent !important; margin: 6px -16px; padding-left: 16px !important; padding-right: 16px !important; }
+  .mood-grid > * { min-width: 0; }
+  /* What to Wear themes. Two themes: each centered in its half (name, photos, words).
+     One theme with an event (Thursday): name + photos on the left, event + words on the right. */
+  .wear-theme { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(10px, 2vh, 22px); width: 100%; }
+  .wear-theme .wt-media { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 16px); }
+  .wear-theme .mood-grid { grid-auto-rows: minmax(0, 1fr); width: min(100%, max(256px, calc((100svh - 420px) * 0.8)), 640px); height: auto; aspect-ratio: 4 / 5; }
+  .wear-theme .wt-copy { max-width: 34ch; }
+  .wear-theme.wt-side { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; column-gap: clamp(28px, 4vw, 80px); grid-column: 1 / -1; }
+  .wear-theme.wt-side { align-items: start; }
+  .wear-theme.wt-side .mood-grid { height: clamp(400px, calc(100svh - 300px), 1000px); aspect-ratio: auto; width: min(42vw, 640px); }
+  .wear-theme.wt-side .wt-copy { padding-top: clamp(40px, 12vh, 160px); }
+  .wear-theme.wt-side .wt-media { padding-left: clamp(0px, 3vw, 60px); }
+  .wear-theme.wt-side .wt-copy { max-width: 46ch; }
+  @media (max-width: 760px) {
+    .wear-theme.wt-side { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 18px; }
+    .wear-theme.wt-side .wt-media { padding-left: 0; }
+    .wear-theme.wt-side .mood-grid { width: 100%; height: min(120vw, 70svh); }
+    .wear-theme.wt-side .wt-copy { padding-top: 0; }
+    .wear-theme .mood-grid { height: min(110vw, 62svh); }
+  }
+  @media (min-width: 761px) { [data-itin-desc] > summary { display: none; } }
+  @media (max-width: 760px) {
+    .itin-head { display: none !important; }
+    .itin-row { grid-template-columns: 1fr !important; gap: 2px !important; }
+    .itin-wear-label { display: inline; }
+  }
+  /* The Rooms on phones: title across the top, one room per row */
+  @media (max-width: 760px) {
+    .rooms { grid-template-columns: 1fr !important; row-gap: 24px; }
+    .rooms-title { writing-mode: horizontal-tb !important; transform: none !important; font-size: 72px !important; text-align: center; }
+    .rooms-grid { grid-template-columns: 1fr !important; }
+  }
+  /* Cabo Crew polaroids: a little tilt each, straighten on hover; 2 across on phones */
+  .crew-grid .polaroid > div { transition: transform 0.45s cubic-bezier(.2,.7,.2,1); }
+  .crew-grid .polaroid:nth-child(4n+1) > div { transform: rotate(-2.2deg); }
+  .crew-grid .polaroid:nth-child(4n+2) > div { transform: rotate(1.4deg); }
+  .crew-grid .polaroid:nth-child(4n+3) > div { transform: rotate(-0.8deg); }
+  .crew-grid .polaroid:nth-child(4n+4) > div { transform: rotate(2deg); }
+  .crew-grid .polaroid:hover > div { transform: rotate(0deg) scale(1.04); }
+  .crew-grid > * { grid-column: span 2; min-width: 0; }
+  .crew-grid > *:nth-child(5) { grid-column: 2 / span 2; }
+  @media (max-width: 640px) {
+    .crew-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .crew-grid > *:nth-child(5) { grid-column: span 2; }
+    .crew-grid > *:nth-child(7) { grid-column: 2 / span 2; }
+  }
+  /* The bride: her own spot on top, a soft pink glow, twinkling sparkles and a gentle float */
+  .bride .polaroid > div { transform: rotate(-1.5deg); animation: brideFloat 5s ease-in-out infinite alternate; }
+  .bride .polaroid:hover > div { transform: rotate(0deg) scale(1.04); }
+  .bride-glow { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-main) 55%, transparent), transparent); animation: brideGlow 4s ease-in-out infinite alternate; pointer-events: none; }
+  .bride-spark { position: absolute; z-index: 3; color: var(--accent-ink); pointer-events: none; animation: twinkle 2.6s ease-in-out infinite; }
+  @keyframes brideFloat { from { translate: 0 0; } to { translate: 0 -8px; } }
+  @keyframes brideGlow { from { opacity: 0.55; transform: scale(0.94); } to { opacity: 1; transform: scale(1.04); } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(25deg); } }
+</style>
+</helmet>
+
+
+
+<sc-if value="{{ framed }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100svh; background: var(--background-frame); display: grid; place-items: center; padding: clamp(16px, 4vw, 48px); box-sizing: border-box;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-disabled);">{{ frameLabel }}</div>
+      <div style="padding: 10px; border-radius: 26px; background: var(--secondary-main); box-shadow: 0 30px 60px color-mix(in srgb, var(--secondary-main) 34%, transparent);">
+        <iframe src="{{ frameSrc }}" title="{{ frameLabel }}" style="{{ frameStyle }}"></iframe>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<div data-site-root="" style="font-weight: 400; background: var(--background-default); color: var(--secondary-main); font-family: 'Gilda Display', Georgia, serif;">
+
+  <section data-screen-label="Hero" style="position: relative; min-height: 100svh; background-color: var(--background-default); background-image: var(--stripes); overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <div aria-hidden="true" style="position: absolute; right: -8%; bottom: -1%; width: min(78vw, clamp(430px, 46vw, 760px)); aspect-ratio: 712 / 1066; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('public/palm-tall.svg'); mask-image: url('public/palm-tall.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 60% 100%; animation: sway 8s ease-in-out 0s infinite alternate; opacity: 0.9; pointer-events: none;"></div>
+    <div aria-hidden="true" style="position: absolute; right: calc(min(78vw, clamp(430px, 46vw, 760px)) * 0.58); bottom: 0; width: min(24vw, clamp(190px, 20vw, 300px)); aspect-ratio: 282 / 494; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('public/palm-short.svg'); mask-image: url('public/palm-short.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 50% 100%; animation: swaySoft 6.5s ease-in-out 0.4s infinite alternate; opacity: 0.8; pointer-events: none;"></div>
+
+      <div style="position: absolute; top: 11%; left: 0; width: clamp(30px, 3.4vw, 52px); color: var(--secondary-main); opacity: 0.75; pointer-events: none; animation: glide 34s linear 0s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.62s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 0.62s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+      <div style="position: absolute; top: 19%; left: 0; width: clamp(20px, 2.2vw, 34px); color: var(--secondary-main); opacity: 0.55; pointer-events: none; animation: glide 46s linear 6s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.78s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 0.78s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+      <div style="position: absolute; top: 7%; left: 0; width: clamp(15px, 1.6vw, 25px); color: var(--secondary-main); opacity: 0.4; pointer-events: none; animation: glide 58s linear 15s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.9s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 0.9s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div style="position: absolute; top: 15%; left: 0; width: clamp(24px, 2.8vw, 42px); color: var(--secondary-main); opacity: 0.62; pointer-events: none; animation: glide 40s linear 22s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.7s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 0.7s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+      <div style="position: absolute; top: 24%; left: 0; width: clamp(17px, 1.9vw, 29px); color: var(--secondary-main); opacity: 0.46; pointer-events: none; animation: glide 52s linear 31s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.84s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 0.84s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+      <div style="position: absolute; top: 4%; left: 0; width: clamp(12px, 1.3vw, 20px); color: var(--secondary-main); opacity: 0.32; pointer-events: none; animation: glide 66s linear 44s infinite;">
+        <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 1s steps(1, end) infinite;">
+            <path d="M 2 13 Q 11 2 20 9"></path>
+            <path d="M 20 9 Q 29 2 38 13"></path>
+          </svg>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsDown 1s steps(1, end) infinite;">
+            <path d="M 2 5 Q 11 13 20 9"></path>
+            <path d="M 20 9 Q 29 13 38 5"></path>
+          </svg>
+        </div>
+      </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; position: relative; z-index: 2;">
+      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: clamp(10px, 1vw, 13px); letter-spacing: 0.22em; text-transform: uppercase; color: var(--secondary-main); animation: fadeIn 1s ease 0.1s both;">Jan 14–17, 2027</div>
+      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: clamp(10px, 1vw, 13px); letter-spacing: 0.22em; text-transform: uppercase; color: var(--secondary-main); opacity: 0.75; animation: fadeIn 1s ease 0.25s both;">Cabo San Lucas</div>
+    </div>
+
+    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: clamp(20px, 6vh, 70px);">
+      <h1 style="margin: 0; font-family: 'Luxurious Script', cursive; font-weight: 400; font-size: clamp(84px, 13.5vw, 220px); line-height: 0.92; color: var(--secondary-main); animation: riseIn 1.1s cubic-bezier(.2,.7,.2,1) 0.15s both;">Katlin’s<br><span style="display: inline-block; padding-left: 0.6em;">Bach Weekend</span></h1>
+    </div>
+
+    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+      <div style="animation: riseIn 1s ease 1.1s both;">
+        <div style="font-size: clamp(20px, 2.4vw, 34px); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--secondary-main); line-height: 1.05;">Cabo<br>Crew</div>
+        <div style="font-family: 'Gilda Display', Georgia, serif; font-size: clamp(10px, 1vw, 13px); letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-main); opacity: 0.8; margin-top: 8px;">Bachelorette Weekend</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-family: 'Gilda Display', Georgia, serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-main); opacity: 0.7; animation: fadeIn 1s ease 1.4s both;">
+        <span>Scroll</span>
+        <span style="display: block; width: 46px; height: 1px; background: var(--secondary-main);"></span>
+      </div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="Girls" style="padding: clamp(60px, 10vh, 130px) clamp(22px, 4vw, 54px);">
+    <div style="max-width: 1180px; margin: 0 auto;">
+      <div data-reveal="" style="text-align: center; margin-bottom: clamp(34px, 5vh, 64px);">
+        <div style="font-family: 'Over the Rainbow', cursive; font-size: clamp(18px, 2vw, 26px); color: var(--accent-ink); line-height: 1;">meet the</div>
+        <h2 style="margin: 4px 0 0; font-family: 'Luxurious Script', cursive; font-size: clamp(64px, 10vw, 140px); font-weight: 400; color: var(--secondary-main); line-height: 1;">Cabo Crew</h2>
+      </div>
+      <div class="crew" style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 5vh, 56px);">
+        <sc-for list="{{ brides }}" as="bride" hint-placeholder-count="1">
+          <div class="bride" style="position: relative; width: clamp(190px, 26vw, 290px);">
+            <div aria-hidden="true" class="bride-glow"></div>
+            <svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: -14%; top: 8%; width: 26px; height: 26px; animation-delay: 0s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: -9%; top: 62%; width: 16px; height: 16px; animation-delay: 0.9s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: 104%; top: 14%; width: 20px; height: 20px; animation-delay: 0.4s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: 100%; top: 70%; width: 28px; height: 28px; animation-delay: 1.4s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: 46%; top: -9%; width: 18px; height: 18px; animation-delay: 2s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: 8%; top: 98%; width: 14px; height: 14px; animation-delay: 1.1s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg><svg class="bride-spark" viewBox="0 0 24 24" aria-hidden="true" style="left: 86%; top: 98%; width: 16px; height: 16px; animation-delay: 0.2s;"><path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"></path></svg>
+            <figure data-reveal="" class="polaroid" style="margin: 0;">
+            <div style="background: #ffffff; padding: clamp(7px, 0.9vw, 12px) clamp(7px, 0.9vw, 12px) 0; box-shadow: 0 14px 30px color-mix(in srgb, var(--secondary-main) 16%, transparent), 0 2px 4px color-mix(in srgb, var(--secondary-main) 8%, transparent);">
+              <div style="position: relative; aspect-ratio: 1; overflow: hidden; background: repeating-linear-gradient(135deg, var(--surface-stripe-a) 0 7px, var(--surface-stripe-b) 7px 14px);">
+                <sc-if value="{{ bride.hasPhoto }}" hint-placeholder-val="{{ true }}">
+                  <img src="{{ bride.image }}" alt="{{ bride.name }}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+                </sc-if>
+              </div>
+              <figcaption style="padding: clamp(8px, 1vw, 12px) 4px clamp(12px, 1.4vw, 18px); text-align: center; line-height: 1; color: var(--secondary-main);">
+                <span style="display: block; font-family: 'Luxurious Script', cursive; font-size: clamp(40px, 4.6vw, 60px);">{{ bride.name }}</span>
+                <span style="display: block; margin-top: 4px; font-family: 'Over the Rainbow', cursive; font-size: clamp(15px, 1.5vw, 19px); color: var(--accent-ink);">the bride ♡</span>
+              </figcaption>
+            </div>
+          </figure>
+          </div>
+        </sc-for>
+        <div class="crew-grid" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px) clamp(14px, 2.4vw, 32px); width: 100%;">
+          <sc-for list="{{ crew }}" as="girl" hint-placeholder-count="7">
+            <figure data-reveal="" class="polaroid" style="margin: 0; width: 100%;">
+            <div style="background: #ffffff; padding: clamp(7px, 0.9vw, 12px) clamp(7px, 0.9vw, 12px) 0; box-shadow: 0 14px 30px color-mix(in srgb, var(--secondary-main) 16%, transparent), 0 2px 4px color-mix(in srgb, var(--secondary-main) 8%, transparent);">
+              <div style="position: relative; aspect-ratio: 1; overflow: hidden; background: repeating-linear-gradient(135deg, var(--surface-stripe-a) 0 7px, var(--surface-stripe-b) 7px 14px);">
+                <sc-if value="{{ girl.hasPhoto }}" hint-placeholder-val="{{ true }}">
+                  <img src="{{ girl.image }}" alt="{{ girl.name }}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+                </sc-if>
+              </div>
+              <figcaption style="padding: clamp(6px, 0.8vw, 10px) 4px clamp(10px, 1.2vw, 16px); text-align: center; font-family: 'Luxurious Script', cursive; font-size: clamp(30px, 3.4vw, 46px); line-height: 1; color: var(--secondary-main);">{{ girl.name }}</figcaption>
+            </div>
+          </figure>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="Villa" style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(22px, 4vw, 54px) clamp(70px, 12vh, 150px);">
+    <div data-ticket="" style="position: absolute; top: clamp(20px, 5vh, 56px); left: clamp(12px, 4vw, 60px); z-index: 2; width: clamp(150px, 18vw, 250px); box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: color-mix(in srgb, var(--accent-main) 22%, var(--background-paper)); color: var(--secondary-main); transform: rotate(-8deg); box-shadow: 0 12px 26px color-mix(in srgb, var(--secondary-main) 14%, transparent); -webkit-mask-image: radial-gradient(circle 9px at 0 50%, transparent 98%, #000 100%), radial-gradient(circle 9px at 100% 50%, transparent 98%, #000 100%); mask-image: radial-gradient(circle 9px at 0 50%, transparent 98%, #000 100%), radial-gradient(circle 9px at 100% 50%, transparent 98%, #000 100%); -webkit-mask-composite: source-in; mask-composite: intersect;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="display: block; width: 0; height: 46px; border-left: 1px dashed color-mix(in srgb, var(--secondary-main) 45%, transparent);"></span>
+              <span>
+                <span style="display: block; font-family: 'Gilda Display', Georgia, serif; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.7;">Check in</span>
+                <span style="display: block; font-size: clamp(22px, 2.6vw, 32px); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.05;">Jan 14</span>
+              </span>
+              <span style="margin-left: auto; display: flex; flex-direction: column; gap: 6px;">
+                <span style="display: block; width: 9px; height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--secondary-main) 30%, transparent); transform: rotate(45deg);"></span>
+                <span style="display: block; width: 9px; height: 9px; border-radius: 2px; background: var(--secondary-main); transform: rotate(45deg);"></span>
+              </span>
+            </div>
+          </div>
+    <div data-stamp="" style="position: absolute; top: clamp(16px, 4vh, 48px); right: clamp(12px, 4vw, 60px); z-index: 2; width: clamp(90px, 12vw, 168px); aspect-ratio: 1; color: var(--secondary-main); opacity: 0.85; transform: rotate(-7deg);">
+            <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;">
+              <defs>
+                <path id="stamp-arc-top" d="M 22 100 A 78 78 0 0 1 178 100" fill="none"></path>
+                <path id="stamp-arc-bottom" d="M 34 100 A 66 66 0 0 0 166 100" fill="none"></path>
+              </defs>
+              <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+              <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1"></circle>
+              <text fill="currentColor" font-family="'Gilda Display', Georgia, serif" font-size="17" letter-spacing="3.4">
+                <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">CABO SAN LUCAS</textPath>
+              </text>
+              <text fill="currentColor" font-family="'Gilda Display', Georgia, serif" font-size="15" letter-spacing="3.2">
+                <textPath href="#stamp-arc-bottom" startOffset="50%" text-anchor="middle">MEXICO</textPath>
+              </text>
+            </svg>
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); width: 34%; aspect-ratio: 282 / 494; background-color: currentColor; -webkit-mask-image: url('public/palm-short.svg'); mask-image: url('public/palm-short.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;"></div>
+          </div>
+    <div style="max-width: 1180px; margin: 0 auto;">
+      <div data-reveal="" style="text-align: center; margin-bottom: clamp(28px, 4vh, 52px);">
+        <div style="font-family: 'Over the Rainbow', cursive; font-size: clamp(18px, 2vw, 26px); color: var(--accent-ink); line-height: 1;">our home for the weekend</div>
+        <h2 style="margin: 4px 0 0; font-family: 'Luxurious Script', cursive; font-size: clamp(60px, 9vw, 128px); font-weight: 400; color: var(--secondary-main); line-height: 1;">Casa de Kat</h2>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rtno+San+Agust%C3%ADn+35+Casa+35,+Cabo+Bello,+Baja+California+Sur+23455,+Mexico" target="_blank" rel="noopener" style="display: block; margin: 16px auto 0; font-size: clamp(11px, 1.4vw, 17px); line-height: 1.5; color: var(--secondary-main); text-decoration: none; text-wrap: pretty;" style-hover="text-decoration: underline;">Rtno San Agustín 35 Casa 35, Cabo Bello, Baja California Sur 23455, Mexico</a>
+        <a href="https://airbnb.com/rooms/1139371571237233997" target="_blank" rel="noopener" style="display: inline-block; margin-top: 14px; padding: 9px 18px; border-radius: 999px; background: var(--secondary-main); color: #ffffff; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;" style-hover="background: var(--accent-ink);">See the villa on Airbnb</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(18px, 3vw, 40px);">
+        <div style="flex: 0 1 720px; min-width: min(100%, 520px);"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 18px);">
+        <sc-for list="{{ villaPhotos }}" as="photo" hint-placeholder-count="4">
+          <figure data-reveal="" style="margin: 0; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: repeating-linear-gradient(135deg, var(--surface-stripe-a) 0 8px, var(--surface-stripe-b) 8px 16px); border: 1px solid var(--divider);">
+            <img src="{{ photo.src }}" alt="{{ photo.label }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s cubic-bezier(.2,.7,.2,1);" style-hover="transform: scale(1.05)">
+            <figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(to top, color-mix(in srgb, var(--secondary-main) 62%, transparent), transparent); font-family: 'Gilda Display', Georgia, serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffffff;">{{ photo.label }}</figcaption>
+          </figure>
+        </sc-for>
+      </div></div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="The Rooms" class="rooms" style="min-height: 100svh; box-sizing: border-box; background: var(--primary-main); color: var(--secondary-main); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 5vw, 110px); padding: clamp(40px, 7vh, 90px) clamp(22px, 5vw, 90px) clamp(40px, 7vh, 90px) clamp(16px, 3vw, 60px);">
+    <h2 class="rooms-title" style="margin: 0; font-family: 'Luxurious Script', cursive; font-weight: 400; font-size: clamp(90px, 9.5vw, 170px); line-height: 1; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">The Rooms</h2>
+    <div class="rooms-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vh, 60px) clamp(40px, 8vw, 180px); max-width: 1600px;">
+        <figure data-reveal="" style="margin: 0; min-width: 0;">
+          <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(34px, 3.2vw, 56px); line-height: 1.1; margin-bottom: clamp(4px, 0.8vh, 10px);">Room 1</div>
+          <img src="public/rooms/room-1.jpeg" alt="Room 1" loading="lazy" style="display: block; width: 100%; aspect-ratio: 708 / 366; object-fit: cover;">
+          <figcaption style="margin-top: clamp(10px, 1.6vh, 20px); text-align: right; padding-right: 5%; font-size: clamp(18px, 1.9vw, 32px); line-height: 1.2;">Katlin &amp; Megan</figcaption>
+        </figure>
+        <figure data-reveal="" style="margin: 0; min-width: 0;">
+          <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(34px, 3.2vw, 56px); line-height: 1.1; margin-bottom: clamp(4px, 0.8vh, 10px);">Room 2</div>
+          <img src="public/rooms/room-2.jpeg" alt="Room 2" loading="lazy" style="display: block; width: 100%; aspect-ratio: 708 / 366; object-fit: cover;">
+          <figcaption style="margin-top: clamp(10px, 1.6vh, 20px); text-align: right; padding-right: 5%; font-size: clamp(18px, 1.9vw, 32px); line-height: 1.2;">Haylee &amp; Joce</figcaption>
+        </figure>
+        <figure data-reveal="" style="margin: 0; min-width: 0;">
+          <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(34px, 3.2vw, 56px); line-height: 1.1; margin-bottom: clamp(4px, 0.8vh, 10px);">Room 3</div>
+          <img src="public/rooms/room-3.jpeg" alt="Room 3" loading="lazy" style="display: block; width: 100%; aspect-ratio: 708 / 366; object-fit: cover;">
+          <figcaption style="margin-top: clamp(10px, 1.6vh, 20px); text-align: right; padding-right: 5%; font-size: clamp(18px, 1.9vw, 32px); line-height: 1.2;">Alicia &amp; Michelle</figcaption>
+        </figure>
+        <figure data-reveal="" style="margin: 0; min-width: 0;">
+          <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(34px, 3.2vw, 56px); line-height: 1.1; margin-bottom: clamp(4px, 0.8vh, 10px);">Room 4</div>
+          <img src="public/rooms/room-4.jpeg" alt="Room 4" loading="lazy" style="display: block; width: 100%; aspect-ratio: 708 / 366; object-fit: cover;">
+          <figcaption style="margin-top: clamp(10px, 1.6vh, 20px); text-align: right; padding-right: 5%; font-size: clamp(18px, 1.9vw, 32px); line-height: 1.2;">Cece &amp; Taylor</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="Itinerary title" style="min-height: 100svh; box-sizing: border-box; display: grid; place-items: center; padding: clamp(60px, 10vh, 120px) clamp(22px, 4vw, 54px); background-color: var(--background-default); background-image: var(--stripes); text-align: center;">
+    <div data-reveal="">
+      <div style="font-size: clamp(12px, 1.2vw, 15px); letter-spacing: 0.3em; text-transform: uppercase; color: var(--secondary-main);">Thursday – Sunday · January 14–17, 2027</div>
+      <h2 style="margin: 10px 0 0; font-family: 'Luxurious Script', cursive; font-size: clamp(64px, 11vw, 160px); font-weight: 400; color: var(--secondary-main); line-height: 1;">Weekend Itinerary</h2>
+    </div>
+  </section>
+
+  <section id="days-scroller" data-screen-label="Weekend days (sticky)" style="position: relative; background: var(--primary-main);">
+    <div id="days-stage" style="position: sticky; top: 0; height: 100svh; overflow: hidden;">
+      <div aria-hidden="true" style="position: absolute; right: -10%; bottom: -14%; width: clamp(260px, 34vw, 520px); aspect-ratio: 712 / 1066; background-color: var(--primary-light); -webkit-mask-image: url('public/palm-tall.svg'); mask-image: url('public/palm-tall.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 60% 100%; animation: swaySoft 9s ease-in-out infinite alternate; opacity: 0.8; pointer-events: none;"></div>
+
+
+      <sc-for list="{{ days }}" as="day" hint-placeholder-count="4">
+        <article data-day-panel="" style="position: absolute; inset: 0; display: grid; place-items: center; padding: clamp(44px, 8vh, 100px) clamp(20px, 6vw, 130px); box-sizing: border-box; will-change: transform, opacity;">
+          <sc-if value="{{ day.isDay }}" hint-placeholder-val="{{ true }}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: var(--background-default);"></div>
+          <div style="width: 100%; max-width: 1180px; display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 18px); color: var(--secondary-main);">
+            <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding-bottom: clamp(6px, 1.2vh, 12px);">
+              <h2 style="margin: 0; font-size: clamp(44px, 7vw, 100px); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: #c8768f; line-height: 0.9;">{{ day.name }}</h2>
+              <div style="font-size: clamp(12px, 1.3vw, 17px); letter-spacing: 0.2em; text-transform: uppercase;">{{ day.date }}</div>
+            </header>
+            <sc-if value="{{ day.isTable }}" hint-placeholder-val="{{ true }}">
+            <div class="itin-head" style="display: grid; grid-template-columns: minmax(120px, 0.9fr) minmax(0, 2.4fr) minmax(0, 1.3fr); gap: 0 28px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.8; border-bottom: 1px solid var(--accent-main); padding-bottom: clamp(8px, 1.4vh, 14px);">
+              <span>Time</span><span>Event</span><span>Theme / What to Wear</span>
+            </div>
+            <div>
+              <sc-for list="{{ day.rows }}" as="r" hint-placeholder-count="4">
+                <div class="itin-row {{ r.rowClass }}" style="display: grid; grid-template-columns: minmax(120px, 0.9fr) minmax(0, 2.4fr) minmax(0, 1.3fr); gap: 4px 28px; padding: clamp(8px, 1.5vh, 15px) 0; border-bottom: 1px solid color-mix(in srgb, var(--accent-main) 60%, transparent); align-items: start;">
+                  <div style="font-size: clamp(12px, 1.1vw, 14px); letter-spacing: 0.12em; text-transform: uppercase; padding-top: 2px;">{{ r.time }}</div>
+                  <div>
+                    <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--secondary-main); color: #ffffff; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;">{{ r.badge }}</span></sc-if>
+                    <div style="font-size: clamp(14px, 1.35vw, 18px); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25;">{{ r.event }}</div>
+                    <sc-if value="{{ r.hasDesc }}" hint-placeholder-val="{{ true }}">
+                      <details data-itin-desc="" open="">
+                        <summary style="cursor: pointer; margin-top: 4px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink);">Details</summary>
+                        <div style="margin-top: 4px; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.5; max-width: 60ch; text-wrap: pretty;">{{ r.desc }}</div>
+                      </details>
+                    </sc-if>
+                  </div>
+                  <div style="font-size: clamp(13px, 1.1vw, 15px); line-height: 1.45; padding-top: 2px;"><sc-if value="{{ r.hasTheme }}" hint-placeholder-val="{{ false }}"><span class="itin-wear-label" style="letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: var(--accent-ink);">Wear · </span>{{ r.theme }}</sc-if></div>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ day.hasNote }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align: center; font-family: 'Over the Rainbow', cursive; font-size: clamp(18px, 2vw, 26px); color: var(--accent-ink);">{{ day.note }}</div>
+            </sc-if>
+            </sc-if>
+            <sc-if value="{{ day.isGoodbye }}" hint-placeholder-val="{{ false }}">
+              <div class="goodbye" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: start; margin-top: clamp(16px, 5vh, 70px);">
+                <div style="padding-top: clamp(8px, 2vh, 24px);">
+                  <div style="font-size: clamp(20px, 2.1vw, 34px); text-transform: uppercase; line-height: 1.2;">{{ day.goodbye.title }}</div>
+                  <p style="margin: clamp(12px, 2vh, 22px) 0 0; font-size: clamp(15px, 1.45vw, 22px); line-height: 1.5; white-space: pre-line; text-wrap: pretty;">{{ day.goodbye.text }}</p>
+                  <div style="margin-top: clamp(36px, 7vh, 90px); font-size: clamp(24px, 2.6vw, 42px); text-transform: uppercase; line-height: 1.15;">{{ day.goodbye.closing }}</div>
+                </div>
+                <img src="{{ day.goodbye.photo }}" alt="Sailboats at sunset by the arch in Cabo San Lucas" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1341 / 755; object-fit: cover;">
+              </div>
+            </sc-if>
+          </div>
+          </sc-if>
+          <sc-if value="{{ day.isWear }}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: var(--primary-main);"></div>
+          <div style="width: 100%; max-width: 1240px; align-self: stretch; display: flex; flex-direction: column; gap: clamp(18px, 4vh, 48px); color: var(--secondary-main);">
+            <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;">
+              <h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 80px); font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.95;">What to Wear</h2>
+              <div style="display: flex; align-items: center; gap: clamp(10px, 1.6vw, 24px);">
+                <span style="font-size: clamp(14px, 1.6vw, 22px); letter-spacing: 0.02em; text-transform: uppercase;">{{ day.date }}</span>
+                <svg viewBox="0 0 64 64" aria-hidden="true" style="width: clamp(38px, 4vw, 58px); height: auto; flex: none; color: var(--accent-ink); overflow: visible;">
+                  <path d="M22 24 L27 10 L31 24 L45 25 L34 33 L38 47 L27 39 L16 47 L20 33 L9 25 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+                  <path d="M24 28 L27 32 M30 28 L27 32 M27 32 L27 37 M27 32 L22 35 M27 32 L32 35" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path>
+                  <path d="M46 4 L48 9 L53 9 L49 12 L51 17 L46 14 L41 17 L43 12 L39 9 L44 9 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+                  <path d="M57 13 L58.5 17 L62.5 17 L59.3 19.4 L60.6 23.4 L57 21 L53.4 23.4 L54.7 19.4 L51.5 17 L55.5 17 Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </header>
+            <div class="wear-themes" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(40px, 8vw, 160px); align-items: start; justify-items: center;">
+              <sc-for list="{{ day.themes }}" as="t" hint-placeholder-count="2">
+                <div class="wear-theme {{ t.layoutClass }}">
+                  <div class="wt-media">
+                    <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.05;">{{ t.name }}</div>
+                    <sc-if value="{{ t.hasBoards }}" hint-placeholder-val="{{ false }}">
+                      <div class="mood-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(5px, 0.6vw, 9px);">
+                        <sc-for list="{{ t.boards }}" as="b" hint-placeholder-count="9">
+                          <sc-if value="{{ b.hasSrc }}" hint-placeholder-val="{{ true }}"><img data-src="{{ b.src }}" alt="outfit inspiration" style="display: block; width: 100%; height: 100%; min-height: 0; object-fit: {{ b.fit }}; padding: {{ b.pad }}; box-sizing: border-box; background: var(--background-default);"></sc-if>
+                          <sc-if value="{{ b.noSrc }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="width: 100%; height: 100%; background: color-mix(in srgb, var(--accent-main) 30%, var(--primary-main));"></div></sc-if>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ t.noBoards }}" hint-placeholder-val="{{ true }}">
+                      <div class="mood-grid" style="background: color-mix(in srgb, var(--accent-main) 30%, var(--primary-main)); display: grid; place-items: center; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;">mood board photos</div>
+                    </sc-if>
+                  </div>
+                  <div class="wt-copy">
+                    <sc-if value="{{ t.hasEvent }}" hint-placeholder-val="{{ false }}"><div style="font-size: clamp(24px, 2.7vw, 42px); text-transform: uppercase; line-height: 1.1; margin-bottom: clamp(10px, 2vh, 22px);">{{ t.event }}</div></sc-if>
+                    <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}</p>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="What to Expect" style="padding: clamp(60px, 10vh, 130px) clamp(22px, 4vw, 54px);">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <div data-reveal="">
+        <div style="font-family: 'Over the Rainbow', cursive; font-size: clamp(18px, 2vw, 26px); color: var(--accent-ink); line-height: 1;">the money part</div>
+        <h2 style="margin: 4px 0 18px; font-family: 'Luxurious Script', cursive; font-size: clamp(60px, 9vw, 128px); font-weight: 400; color: var(--secondary-main); line-height: 1;">What to Expect</h2>
+        <p style="margin: 0 auto 28px; max-width: 56ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; text-wrap: pretty; color: var(--secondary-main);">Katlin and I are working to subsidize where we can to keep the cost of the weekend as low as possible! Prices may vary slightly, so check the updated sheet for the latest.</p>
+      </div>
+      <div data-reveal="" style="aspect-ratio: 16 / 7; background: repeating-linear-gradient(135deg, var(--surface-stripe-a) 0 8px, var(--surface-stripe-b) 8px 16px); border: 1px solid var(--divider); display: grid; place-items: center; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--secondary-main);">cost breakdown table goes here</div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <section data-screen-label="Packing List" style="padding: clamp(60px, 10vh, 130px) clamp(22px, 4vw, 54px); background-color: var(--background-default); background-image: var(--stripes);">
+    <div style="max-width: 1060px; margin: 0 auto;">
+      <div data-reveal="" style="text-align: center; margin-bottom: clamp(28px, 4vh, 52px);">
+        <h2 style="margin: 0; font-family: 'Luxurious Script', cursive; font-size: clamp(60px, 9vw, 128px); font-weight: 400; color: var(--secondary-main); line-height: 1;">Packing List</h2>
+        <p style="margin: 8px auto 0; max-width: 48ch; font-family: 'Over the Rainbow', cursive; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--accent-ink);">Here’s a quick packing checklist for Katlin’s bach. Save it for when you’re packing! 🤍</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start;">
+        <div data-reveal="" style="background: #ffffff; padding: clamp(22px, 3vw, 36px); box-shadow: 0 16px 34px color-mix(in srgb, var(--secondary-main) 10%, transparent);">
+          <h3 style="margin: 0 0 16px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-main); border-bottom: 1px solid var(--accent-main); padding-bottom: 10px;">Outfits</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.45; color: var(--secondary-main);">
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o0" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o0" style="cursor: pointer;">Thursday All Black — cocktail outfit</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o1" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o1" style="cursor: pointer;">Final Fiesta outfit — colorful outfit</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o2" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o2" style="cursor: pointer;">Last Splash boat day — blue swimsuit, cover-up, and sandals</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o3" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o3" style="cursor: pointer;">Pilates — soft pink workout set (socks will be provided)</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o4" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o4" style="cursor: pointer;">Extra pajamas</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o5" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o5" style="cursor: pointer;">Casual villa outfits</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o6" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o6" style="cursor: pointer;">Jackets / cover-up for evenings (it gets cold in Jan)</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-o7" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-o7" style="cursor: pointer;">Shoes — comfy, pool, and going out</label></li>
+          </ul>
+        </div>
+        <div data-reveal="" style="background: #ffffff; padding: clamp(22px, 3vw, 36px); box-shadow: 0 16px 34px color-mix(in srgb, var(--secondary-main) 10%, transparent);">
+          <h3 style="margin: 0 0 16px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-main); border-bottom: 1px solid var(--accent-main); padding-bottom: 10px;">Essentials</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.45; color: var(--secondary-main);">
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e0" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e0" style="cursor: pointer;">Passport (keep it in your carry-on!)</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e1" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e1" style="cursor: pointer;">ID</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e2" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e2" style="cursor: pointer;">Wallet, cards, and cash (pesos) for personal expenses</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e3" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e3" style="cursor: pointer;">Phone charger and portable charger</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e4" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e4" style="cursor: pointer;">Sunscreen and lip balm</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e5" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e5" style="cursor: pointer;">Sunglasses and hat</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e6" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e6" style="cursor: pointer;">Beach bag or waterproof phone pouch (optional)</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e7" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e7" style="cursor: pointer;">Extra swimsuit</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e8" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e8" style="cursor: pointer;">Toiletries, makeup, and hair essentials</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e9" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e9" style="cursor: pointer;">Underwear, bras, and socks</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e10" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e10" style="cursor: pointer;">Medications and contacts or glasses</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e11" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e11" style="cursor: pointer;">Motion sickness meds if you get seasick</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e12" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e12" style="cursor: pointer;">Razor</label></li>
+            <li style="display: flex; gap: 12px; align-items: baseline;"><input type="checkbox" id="pack-e13" style="flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--secondary-main); transform: translateY(2px);"><label for="pack-e13" style="cursor: pointer;">Good vibes</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vh, 32px) clamp(22px, 4vw, 54px); box-sizing: border-box;">
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+    <span style="width: 7px; height: 7px; background: var(--secondary-main); transform: rotate(45deg); opacity: 0.7;"></span>
+    <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
+  </div>
+
+  <footer style="background: var(--secondary-main); color: var(--background-default); padding: clamp(50px, 8vh, 90px) clamp(22px, 4vw, 54px);">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end;">
+      <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(48px, 7vw, 88px); line-height: 1;">Cabo Crew</div>
+      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; text-align: right;">Jan 14–17, 2027<br>Los Cabos, Mexico</div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Tablet&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;pace&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.7,&quot;min&quot;:0.4,&quot;max&quot;:1.6,&quot;step&quot;:0.05,&quot;unit&quot;:&quot;screens/day&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Sticky dates&quot;},&quot;stickyScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sticky dates&quot;}}">
+// Add or remove entries freely — the bubble field re-flows. An empty `image`
+// falls back to the wireframe placeholder.
+const GIRLS = [
+  { name: 'Katlin', role: 'Bride', image: 'public/girls/katlin.jpeg' },
+  { name: 'Ally', role: 'Bridesmaid', image: 'public/girls/alicia.jpeg' },
+  { name: 'Cece', role: 'Bridesmaid', image: 'public/girls/cece.jpeg' },
+  { name: 'Jocelyn', role: 'Bridesmaid', image: 'public/girls/jocelyn.jpeg' },
+  { name: 'Megan', role: 'Bridesmaid', image: 'public/girls/megan.jpeg' },
+  { name: 'Michelle', role: 'Bridesmaid', image: 'public/girls/michelle.jpeg' },
+  { name: 'Taylor', role: 'Bridesmaid', image: 'public/girls/taylor.jpeg' },
+  { name: 'Haylee', role: 'Bridesmaid', image: 'public/girls/haylee-v3.jpeg' },
+];
+
+const VILLA_PHOTOS = [
+  { src: 'public/villa/entrance.avif', label: 'the entrance' },
+  { src: 'public/villa/pool.avif', label: 'pool + spa' },
+  { src: 'public/villa/living-room.avif', label: 'living room' },
+  { src: 'public/villa/aerial.avif', label: 'from above' },
+  { src: 'public/villa/outdoor-dining.avif', label: 'outdoor dining' },
+  { src: 'public/villa/bedroom.avif', label: 'poolside suite' },
+];
+
+const DAYS = [
+  {
+    name: 'Thursday', short: 'Thu', date: 'January 14, 2027',
+    rows: [
+      { time: '2:00 PM', event: 'Land in Cabo', desc: 'Head to baggage claim to grab our luggage. Transportation will arrive. Look for a sign that says Katlin.' },
+      { time: '3:30 – 5:00 PM', event: 'Arrive at the Villa', desc: 'Everyone arrives at their leisure & settles in to rooms. Snacks will be provided.' },
+      { time: '7:30 PM', badge: 'Theme Night', event: 'Dinner Reservation', desc: 'Be ready by 6pm to take photos and we’ll leave at 7pm.', theme: 'Rip To Her Last Name ~ see next page' },
+      { time: '10:00 PM', event: 'Drinks', theme: 'Rip To Her Last Name' },
+    ],
+  },
+  {
+    name: 'What to Wear', short: 'Wear', isWear: true, date: 'January 14, 2027',
+    themes: [
+      { badge: 'Theme Night', name: 'Rip To Her Last Name', event: 'Dinner Reservation', text: 'Wear all black 🖤 Think little black dresses, miniskirts, or dress pants. Kitten heels and sparkles are welcome!',
+        boards: [
+          { src: 'public/wear/day1-champagne.png', fit: 'cover' },
+          { src: 'public/wear/day1-dresses.png', fit: 'contain' },
+          { src: 'public/wear/day1-disco-cheers.png', fit: 'cover' },
+          { src: 'public/wear/day1-sequin.png', fit: 'contain' },
+          { src: 'public/wear/day1-group.png', fit: 'contain' },
+          { src: 'public/wear/day1-blazer.png', fit: 'contain' },
+        ] },
+    ],
+  },
+  {
+    name: 'Friday', short: 'Fri', date: 'January 15, 2027',
+    rows: [
+      { time: '9:30 – 10:30 AM', badge: 'Theme Day', event: 'Pilates with the Bride', desc: 'Group pilates class on the lawn + whip those asses into shape. Socks will be provided.', theme: 'Pilates with the Bride ~ see next page' },
+      { time: '10:30 AM – 12:30 PM', event: 'Brunch', desc: 'Girls will make brunch :)', theme: 'Stay in your pilates set' },
+      { time: '1:00 – 5:00 PM', event: 'Pool Day', desc: 'Leisure time! Chill by the pool, go on a walk, whatever you want. Snacks made by private chef.', theme: 'Swimwear / whatever’s comfy' },
+      { time: '7:15 PM', badge: 'Theme Night', event: 'Dinner Reservation', desc: 'Be ready by 6:00pm to take photos and head out by 6:45pm. We will call Ubers.', theme: 'Final Fiesta ~ see next page' },
+      { time: '9:45 PM', event: 'Optional: Taboo Beach Club', theme: 'Final Fiesta ~ see next page' },
+    ],
+  },
+  {
+    name: 'What to Wear', short: 'Wear', isWear: true, date: 'January 15, 2027',
+    themes: [
+      { badge: 'Theme Day', name: 'Pilates with the Bride', text: 'Wear your favorite soft pink workout set. We’ll provide grip socks for class!',
+        boards: [
+          { src: 'public/wear/pilates-1.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-2.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-3.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-4.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-6.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-7.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-8.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-9.jpeg', fit: 'cover' },
+          { src: 'public/wear/pilates-10.jpeg', fit: 'cover' },
+        ] },
+      { badge: 'Theme Night', name: 'Kat’s Final Fiesta', text: 'Come dressed in pink, red, yellow, orange, or green. Think colorful cocktail dresses, dressy two-pieces & sparkle if you’re feeling it!',
+        boards: [
+          { src: 'public/wear/fiesta-1.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-2.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-3.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-6.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-4.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-5.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-7.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-8.jpeg', fit: 'cover' },
+          { src: 'public/wear/fiesta-9.jpeg', fit: 'cover' },
+        ] },
+    ],
+  },
+  {
+    name: 'Saturday', short: 'Sat', date: 'January 16, 2027',
+    rows: [
+      { time: '9:00 – 11:00 AM', event: 'Quick Breakfast at the Villa or Head to Coffee Shop', desc: 'Light breakfast at the villa + get all packed up for our boat day! If we have time, we can head to coffee shop before boat day.' },
+      { time: '11:15 AM – 2:30 PM', badge: 'Theme Day', event: 'Boat Day', desc: 'Sailing out to sea, we will have lunch + drinks on the boat! To pack: sunscreen, coverups, hats, portable charger, change of clothes if you wish, towels. Optional: jet ski after boat day.', theme: 'Last Splash ~ see next page' },
+      { time: '7:15 PM', badge: 'Theme Night', event: 'Private Dinner at the Villa', desc: 'Final dinner at home prepared by private chef.', theme: 'Wear your pajamas (provided by the bride)' },
+      { time: '9:30 – 11:30 PM', event: 'Games & Drinks', desc: 'After dinner hang out at the house, play some games + reminisce about our beautiful bride :’)', theme: 'Wear your pajamas (provided by the bride)' },
+    ],
+  },
+  {
+    name: 'What to Wear', short: 'Wear', isWear: true, date: 'January 16, 2027',
+    themes: [
+      { badge: 'Theme Day', name: 'Last Splash', text: 'Wear a swimsuit in any shade of blue, throw on a cute cover-up, and get ready to celebrate our bride out on the water.',
+        boards: [
+          { src: 'public/wear/splash-1.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-2.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-3.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-4.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-5.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-6.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-7.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-8.jpeg', fit: 'cover' },
+          { src: 'public/wear/splash-9.jpeg', fit: 'cover' },
+        ] },
+      { badge: 'Theme Night', name: 'Slumber Party Chic', text: 'Wear your pajamas. Bride will provide the pajama sets.',
+        boards: [
+          { src: 'public/wear/chic-1.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-2.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-3.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-4.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-5.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-6.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-7.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-8.jpeg', fit: 'cover' },
+          { src: 'public/wear/chic-9.jpeg', fit: 'cover' },
+        ] },
+    ],
+  },
+  {
+    name: 'Sunday', short: 'Sun', date: 'January 17, 2027',
+    goodbye: {
+      title: '11AM: Check Out at Casa de Kat',
+      text: 'Clean up the Villa and head to the airport.\nTransportation will arrive at the Villa at 10:45am and 1pm.',
+      closing: 'Time to say goodbye\u00a0:(',
+      photo: 'public/sunday-sunset.jpeg',
+    },
+  },
+];
+
+// ─────────────────────────────────────────────────────────────
+// Palette (Material-style keys). These five roots feed the CSS
+// custom properties in <helmet>; every other token is mixed from
+// them, so the whole site follows a change here.
+// ─────────────────────────────────────────────────────────────
+const PALETTE = {
+  primary: { main: '#ffe5f0', contrastText: '#ffffff' },
+  secondary: { main: '#920d25' },
+  accent: { main: '#e89eb5' },
+  background: { default: '#fbf7ee' },
+};
+
+// Roles the picker edits. Each writes one CSS custom property; every other token
+// in :root is mixed from these, so the whole site follows.
+const ROLES = [
+  { key: 'primaryMain', cssVar: '--primary-main', label: 'Primary', fallback: PALETTE.primary.main, presets: ['#ffe5f0', '#e9c6cf', '#7f9a86', '#c98f6a', '#8e93b0'] },
+  { key: 'secondaryMain', cssVar: '--secondary-main', label: 'Second', fallback: PALETTE.secondary.main, presets: ['#920d25', '#5c1a2b', '#3f3a2a', '#4a3b35', '#2f3b34'] },
+  { key: 'accentMain', cssVar: '--accent-main', label: 'Accent', fallback: PALETTE.accent.main, presets: ['#e89eb5', '#e3b6c8', '#d08b3c', '#b5566f', '#6e8f7a'] },
+  { key: 'backgroundDefault', cssVar: '--background-default', label: 'Backdrop', fallback: PALETTE.background.default, presets: ['#fbf7ee', '#eee2dd', '#f3ece1', '#f7e8e6', '#eef0e6'] },
+  { key: 'primaryContrast', cssVar: '--primary-contrast', label: 'On dark', fallback: PALETTE.primary.contrastText, presets: ['#ffffff', '#f2ede0', '#fffdf7', '#f7f3e8'] },
+];
+const PALETTE_STORE = 'kats-cabo-crew.palette.v3-design';
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+const hexToHsl = (hex) => {
+  const h = hex.replace('#', '');
+  const n = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const r = parseInt(n.slice(0, 2), 16) / 255, g = parseInt(n.slice(2, 4), 16) / 255, b = parseInt(n.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let hue = 0, sat = 0;
+  if (d) {
+    sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) hue = ((g - b) / d + (g < b ? 6 : 0));
+    else if (max === g) hue = (b - r) / d + 2;
+    else hue = (r - g) / d + 4;
+    hue *= 60;
+  }
+  return { h: Math.round(hue), s: Math.round(sat * 100), l: Math.round(l * 100) };
+};
+
+const hslToHex = ({ h, s, l }) => {
+  const S = s / 100, L = l / 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = S * Math.min(L, 1 - L);
+  const f = (n) => L - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const to = (v) => Math.round(v * 255).toString(16).padStart(2, '0');
+  return '#' + to(f(0)) + to(f(8)) + to(f(4));
+};
+
+const isHex = (v) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test((v || '').trim());
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOut = (t) => { const x = clamp(t, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+// A day's scroll slot, in slot-fractions: hold → exit → (gap) → next day's enter.
+// EXIT ends exactly where the next panel's ENTER begins, so panels never overlap.
+const HOLD = 0.3;   // day sits still
+const EXIT = 0.35;  // day slides up + fades out
+const ENTER = 0.35; // next day slides up + fades in (starts exactly where EXIT ends)
+const REST = 0.12;   // where inside a day's slot the page comes to rest
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this.fillSrc();
+    this.applyPalette();
+    this.setupPicker();
+    this.device = this.deviceName();
+    if (this.framed()) {
+      // Showing a device preview instead of the page itself.
+      const site = document.querySelector('[data-site-root]');
+      if (site) site.style.display = 'none';
+      return;
+    }
+    this.observeReveals();
+    this.observeStamp();
+    this.observeReplays();
+    this.setupBubbles();
+    this.setupSticky();
+  }
+
+  componentDidUpdate(prev) {
+    this.fillSrc();
+    // Sticky itinerary switch flipped in Tweaks: rebuild the itinerary scroll.
+    if (String(prev.stickyScroll) !== String(this.props.stickyScroll) && !this.framed()) {
+      if (this._cleanupSticky) this._cleanupSticky();
+      this._cleanupSticky = null;
+      this.setupSticky();
+    }
+    // An explicit Tweaks change overrides whatever was saved.
+    let changed = false;
+    ROLES.forEach((r) => {
+      if (prev[r.key] !== this.props[r.key] && isHex(this.props[r.key])) {
+        this._palette[r.key] = this.props[r.key].toLowerCase();
+        changed = true;
+      }
+    });
+    this.applyPalette();
+    if (changed) this.savePalette();
+  }
+
+  // Saved picks (localStorage) win over props, which win over the built-in palette.
+  paletteState() {
+    if (this._palette) return this._palette;
+    let saved = {};
+    try { saved = JSON.parse(window.localStorage.getItem(PALETTE_STORE) || '{}') || {}; } catch (e) { saved = {}; }
+    this._palette = {};
+    ROLES.forEach((r) => {
+      const v = isHex(saved[r.key]) ? saved[r.key] : this.props[r.key] || r.fallback;
+      this._palette[r.key] = v.toLowerCase();
+    });
+    return this._palette;
+  }
+
+  applyPalette() {
+    const state = this.paletteState();
+    const root = document.documentElement;
+    ROLES.forEach((r) => root.style.setProperty(r.cssVar, state[r.key]));
+  }
+
+  savePalette() {
+    try { window.localStorage.setItem(PALETTE_STORE, JSON.stringify(this._palette)); } catch (e) { /* private mode */ }
+  }
+
+  // Hue / saturation / lightness picker with the presets tucked inside it.
+  setupPicker() {
+    const ui = document.getElementById('palette-ui');
+    const inFrame = typeof location !== 'undefined' && location.search.indexOf('frame=1') !== -1;
+    if (!ui || this.framed() || inFrame || true) return; // palette button turned off
+    ui.style.display = 'block';
+
+    // On phones the day rail owns the bottom edge, so the button sits above it.
+    const placeFab = () => {
+      // Sits above the hero's "scroll" affordance on desktop and above the day rail on phones.
+      ui.style.bottom = window.innerWidth < 760 ? 'calc(64px + env(safe-area-inset-bottom, 0px))' : '96px';
+    };
+    placeFab();
+    window.addEventListener('resize', placeFab);
+    this._cleanupPicker = () => window.removeEventListener('resize', placeFab);
+
+    const panel = document.getElementById('palette-panel');
+    const rolesEl = document.getElementById('palette-roles');
+    const presetsEl = document.getElementById('palette-presets');
+    const slidersEl = document.getElementById('palette-sliders');
+    const hexEl = document.getElementById('palette-hex');
+    const nativeEl = document.getElementById('palette-native');
+    const fab = document.getElementById('palette-fab');
+    let active = ROLES[0];
+
+    const tabStyle = (on) => 'flex: 1; padding: 6px 4px; border: 1px solid ' + (on ? 'var(--text-primary)' : 'var(--divider)') +
+      '; border-radius: 8px; background: ' + (on ? 'var(--background-default)' : 'transparent') +
+      "; color: var(--text-primary); font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;";
+
+    ROLES.forEach((r) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.role = r.key;
+      b.textContent = r.label;
+      b.style.cssText = tabStyle(false);
+      b.addEventListener('click', () => { active = r; sync(); });
+      rolesEl.appendChild(b);
+    });
+
+    const sliders = [
+      { key: 'h', label: 'Hue', max: 360 },
+      { key: 's', label: 'Sat', max: 100 },
+      { key: 'l', label: 'Light', max: 100 },
+    ].map((def) => {
+      const row = document.createElement('label');
+      row.style.cssText = 'display: grid; grid-template-columns: 34px 1fr 30px; align-items: center; gap: 8px;';
+      const name = document.createElement('span');
+      name.textContent = def.label;
+      name.style.cssText = "font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-disabled);";
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = '0';
+      input.max = String(def.max);
+      input.style.cssText = 'width: 100%; accent-color: var(--primary-main); cursor: pointer;';
+      const out = document.createElement('span');
+      out.style.cssText = "font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-secondary); text-align: right;";
+      input.addEventListener('input', () => {
+        const hsl = { h: +sliders[0].input.value, s: +sliders[1].input.value, l: +sliders[2].input.value };
+        set(hslToHex(hsl), true);
+      });
+      row.append(name, input, out);
+      slidersEl.appendChild(row);
+      return { def: def, input: input, out: out };
+    });
+
+    const set = (hex, fromSlider) => {
+      this._palette[active.key] = hex.toLowerCase();
+      document.documentElement.style.setProperty(active.cssVar, hex);
+      this.savePalette();
+      sync(fromSlider);
+    };
+
+    const sync = (fromSlider) => {
+      const state = this.paletteState();
+      const hex = state[active.key];
+      const hsl = hexToHsl(hex);
+      Array.from(rolesEl.children).forEach((b) => { b.style.cssText = tabStyle(b.dataset.role === active.key); });
+      if (!fromSlider) {
+        sliders[0].input.value = hsl.h;
+        sliders[1].input.value = hsl.s;
+        sliders[2].input.value = hsl.l;
+      }
+      sliders[0].out.textContent = hsl.h + '\u00b0';
+      sliders[1].out.textContent = hsl.s;
+      sliders[2].out.textContent = hsl.l;
+      hexEl.value = hex.toUpperCase();
+      nativeEl.value = hex;
+      presetsEl.innerHTML = '';
+      active.presets.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.title = p;
+        const on = p.toLowerCase() === hex.toLowerCase();
+        b.style.cssText = 'width: 26px; height: 26px; border-radius: 999px; background: ' + p +
+          '; border: 1px solid ' + (on ? 'var(--text-primary)' : 'var(--divider)') +
+          '; box-shadow: ' + (on ? '0 0 0 2px var(--background-paper) inset' : 'none') + '; cursor: pointer;';
+        b.addEventListener('click', () => set(p));
+        presetsEl.appendChild(b);
+      });
+      const dot = fab.firstElementChild;
+      if (dot) dot.style.background = state.primaryMain;
+    };
+
+    hexEl.addEventListener('change', () => {
+      if (!isHex(hexEl.value)) { sync(); return; }
+      const v = hexEl.value.trim();
+      set(v[0] === '#' ? v : '#' + v);
+    });
+    nativeEl.addEventListener('input', () => set(nativeEl.value));
+    fab.addEventListener('click', () => { panel.style.display = panel.style.display === 'block' ? 'none' : 'block'; });
+    document.getElementById('palette-close').addEventListener('click', () => { panel.style.display = 'none'; });
+    document.getElementById('palette-reset').addEventListener('click', () => {
+      ROLES.forEach((r) => { this._palette[r.key] = r.fallback.toLowerCase(); });
+      this.applyPalette();
+      this.savePalette();
+      sync();
+    });
+
+    sync();
+  }
+
+  deviceName() {
+    const d = (this.props.device || 'Desktop').toLowerCase();
+    return d === 'mobile' || d === 'tablet' ? d : 'desktop';
+  }
+
+  // The iframe renders the same file with ?frame=1 so it never nests again.
+  framed() {
+    const inFrame = typeof location !== 'undefined' && location.search.indexOf('frame=1') !== -1;
+    return !inFrame && this.deviceName() !== 'desktop';
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._replayIo) this._replayIo.disconnect();
+    if (this._stampIo) this._stampIo.disconnect();
+    if (this._cleanupSticky) this._cleanupSticky();
+    if (this._cleanupPicker) this._cleanupPicker();
+    if (this._cleanupBubbles) this._cleanupBubbles();
+  }
+
+  // Reveals replay every time a section leaves and re-enters the viewport.
+  observeReveals() {
+    const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+    const reset = (el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+    };
+    nodes.forEach((el, i) => {
+      el.style.transition = 'opacity 0.85s cubic-bezier(.2,.7,.2,1), transform 0.85s cubic-bezier(.2,.7,.2,1)';
+      el.style.transitionDelay = (i % 6) * 0.07 + 's';
+      reset(el);
+    });
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+        } else {
+          reset(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    nodes.forEach((el) => this._io.observe(el));
+  }
+
+  // The stamp presses in and the ticket slides in whenever they scroll into view.
+  observeStamp() {
+    const items = [
+      { el: document.querySelector('[data-stamp]'), anim: 'stampIn 0.85s cubic-bezier(.2,.8,.25,1) both' },
+      { el: document.querySelector('[data-ticket]'), anim: 'ticketIn 0.8s cubic-bezier(.16,.9,.24,1) 0.22s both' },
+    ].filter((i) => i.el);
+    if (!items.length) return;
+    items.forEach((i) => { i.el.style.opacity = '0'; });
+    this._stampIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const item = items.find((i) => i.el === e.target);
+        if (!item) return;
+        if (e.isIntersecting) {
+          item.el.style.animation = 'none';
+          void item.el.offsetWidth;
+          item.el.style.animation = item.anim;
+        } else {
+          item.el.style.animation = 'none';
+          item.el.style.opacity = '0';
+        }
+      });
+    }, { threshold: 0.3 });
+    items.forEach((i) => this._stampIo.observe(i.el));
+  }
+
+  // One-shot CSS animations (palm rise, script draw) rewind and run again on re-entry.
+  observeReplays() {
+    const oneShot = /riseIn|fadeIn|draw/;
+    const nodes = Array.from(document.querySelectorAll('[style*="animation"]'))
+      .filter((el) => oneShot.test(el.style.animation || ''));
+    nodes.forEach((el) => { el._anim = el.style.animation; });
+    this._replayIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const el = e.target;
+        if (!el._anim) return;
+        if (e.isIntersecting) {
+          el.style.animation = 'none';
+          void el.offsetWidth; // reflow so the animation restarts from frame 0
+          el.style.animation = el._anim;
+        } else {
+          el.style.animation = 'none';
+        }
+      });
+    }, { threshold: 0.01 });
+    nodes.forEach((el) => this._replayIo.observe(el));
+  }
+
+  // The girls float like bubbles on a pool: slow drift, soft collisions, and a
+  // click swells one to 1.5× which pushes the rest out of its way.
+  setupBubbles() {
+    const stage = document.getElementById('bubble-stage');
+    if (!stage) return;
+    const nodes = Array.from(stage.querySelectorAll('[data-bubble]'));
+    if (!nodes.length) return;
+
+    const B = nodes.map((el) => ({ el, x: 0, y: 0, vx: 0, vy: 0, r: 60, tr: 60, ph: Math.random() * Math.PI * 2 }));
+    let W = 1, H = 1, base = 60, selected = -1, running = true, raf = null;
+
+    const setTargets = () => B.forEach((b, i) => { b.tr = base * (selected === i ? 1.5 : 1); });
+
+    const measure = (init) => {
+      // Phones: keep the whole girls page on one screen.
+      stage.style.height = window.innerWidth < 760 ? Math.max(360, window.innerHeight - 290) + 'px' : 'min(100svh, 1000px)';
+      const rect = stage.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      // Org chart: Katlin on top, then the rest split into two rows.
+      const rest = B.length - 1, r1 = Math.min(4, rest), r2 = rest - r1;
+      const rows = [[0], [], []];
+      for (let i = 1; i < B.length; i++) (i <= r1 ? rows[1] : rows[2]).push(i);
+      const widest = Math.max(1, r1, r2);
+      base = clamp(Math.min(W / (widest * 2.15), H / (3 * 2.75)), 40, 150);
+      setTargets();
+      const ys = [0.12, 0.45, 0.78];
+      rows.forEach((row, ri) => row.forEach((idx, k) => {
+        B[idx].hx = ((k + 0.5) * W) / row.length;
+        B[idx].hy = ys[ri] * H;
+      }));
+      B.forEach((b, i) => {
+        b.el.style.width = b.el.style.height = base * 2 + 'px';
+        b.el.style.fontSize = Math.max(8, Math.round(base * 0.16)) + 'px';
+        if (init) { b.r = b.tr; b.x = b.hx; b.y = b.hy; b.vx = 0; b.vy = 0; }
+        b.x = clamp(b.x, b.r, Math.max(b.r, W - b.r));
+        b.y = clamp(b.y, b.r, Math.max(b.r, H - b.r));
+      });
+    };
+
+    const step = () => {
+      raf = null;
+      B.forEach((b, i) => {
+        b.r += (b.tr - b.r) * 0.12;
+        b.vx = 0; b.vy = 0;                          // bubbles stay still
+        b.x += (b.hx - b.x) * 0.15; b.y += (b.hy - b.y) * 0.15;
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); }
+        if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+        if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy); }
+        if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy); }
+      });
+
+      for (let i = 0; i < B.length; i++) {
+        for (let j = i + 1; j < B.length; j++) {
+          const a = B[i], c = B[j];
+          const dx = c.x - a.x, dy = c.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.001;
+          const minD = a.r + c.r + 8;
+          if (d >= minD) continue;
+          const ux = dx / d, uy = dy / d;
+          const push = (minD - d) / 2;
+          const aw = selected === i ? 0.12 : 1;      // the swollen one barely yields
+          const cw = selected === j ? 0.12 : 1;
+          a.x -= ux * push * aw; a.y -= uy * push * aw;
+          c.x += ux * push * cw; c.y += uy * push * cw;
+          a.vx -= ux * 0.012 * aw; a.vy -= uy * 0.012 * aw;
+          c.vx += ux * 0.012 * cw; c.vy += uy * 0.012 * cw;
+        }
+      }
+
+      B.forEach((b) => {
+        b.x = clamp(b.x, b.r, Math.max(b.r, W - b.r));
+        b.y = clamp(b.y, b.r, Math.max(b.r, H - b.r));
+        b.el.style.transform = 'translate3d(' + (b.x - base).toFixed(2) + 'px,' + (b.y - base).toFixed(2) + 'px,0) scale(' + (b.r / base).toFixed(3) + ')';
+      });
+
+      if (running) raf = requestAnimationFrame(step);
+    };
+
+    nodes.forEach((el, i) => {
+      el.addEventListener('click', () => {
+        selected = selected === i ? -1 : i;
+        setTargets();
+        nodes.forEach((n, k) => {
+          n.style.zIndex = selected === k ? '3' : '1';
+          n.style.borderColor = selected === k ? 'var(--primary-main)' : 'var(--divider)';
+        });
+      });
+    });
+
+    measure(true);
+    step();
+
+    this._bubbleResize = () => measure(false);
+    window.addEventListener('resize', this._bubbleResize);
+    this._bubbleIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        running = e.isIntersecting;
+        if (running && raf == null) step();
+      });
+    }, { threshold: 0 });
+    this._bubbleIo.observe(stage);
+    this._cleanupBubbles = () => {
+      running = false;
+      if (raf != null) cancelAnimationFrame(raf);
+      window.removeEventListener('resize', this._bubbleResize);
+      if (this._bubbleIo) this._bubbleIo.disconnect();
+    };
+  }
+
+  // Off when the Tweaks switch is unticked, however the editor hands the value over.
+  stickyOff() {
+    const v = this.props.stickyScroll;
+    return v === false || v === 'false' || v === 0 || v === '0';
+  }
+
+  setupSticky() {
+    const scroller = document.getElementById('days-scroller');
+    const panels = Array.from(document.querySelectorAll('[data-day-panel]'));
+    const rails = Array.from(document.querySelectorAll('[data-rail-item]'));
+    if (!scroller || !panels.length) return;
+    const stage = document.getElementById('days-stage');
+
+    // Sticky switch OFF: the itinerary pages simply stack and scroll like the rest of the site.
+    if (this.stickyOff()) {
+      scroller.style.height = 'auto';
+      if (stage) Object.assign(stage.style, { position: 'relative', height: 'auto', overflow: 'visible' });
+      panels.forEach((el) => {
+        Object.assign(el.style, { position: 'relative', inset: 'auto', transform: 'none', opacity: '1', zIndex: '', pointerEvents: '', visibility: '', isolation: 'isolate', minHeight: '100svh' });
+      });
+      const fold = () => {
+        const narrow = window.innerWidth < 760;
+        panels.forEach((el) => {
+          el.style.paddingBottom = narrow ? 'clamp(36px, 6vh, 70px)' : 'clamp(44px, 8vh, 100px)';
+          el.querySelectorAll('[data-itin-desc]').forEach((d) => { d.open = !narrow; });
+        });
+      };
+      fold();
+      window.addEventListener('resize', fold);
+      this._cleanupSticky = () => window.removeEventListener('resize', fold);
+      return;
+    }
+    // Sticky switch ON: put back the pinned, one-day-at-a-time stage.
+    if (stage) Object.assign(stage.style, { position: 'sticky', height: '100svh', overflow: 'hidden' });
+    panels.forEach((el) => { Object.assign(el.style, { position: 'absolute', inset: '0', isolation: '', minHeight: '' }); });
+
+    const N = panels.length;
+    const pace = this.props.pace || 0.7;
+    scroller.style.height = (N * pace + 1) * 100 + 'svh';
+
+    // ── rail: down the left on wide screens, a row of dots along the bottom on phones
+    const rail = document.getElementById('days-rail');
+    const layoutRail = () => {
+      const narrow = window.innerWidth < 760;
+      if (rail) {
+        Object.assign(rail.style, narrow
+          ? { left: '0px', right: '0px', bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))', top: 'auto', transform: 'none', flexDirection: 'row', justifyContent: 'center', gap: '16px' }
+          : { left: 'clamp(14px, 3vw, 46px)', right: 'auto', bottom: 'auto', top: '50%', transform: 'translateY(-50%)', flexDirection: 'column', justifyContent: 'flex-start', gap: '14px' });
+      }
+      rails.forEach((el) => { el.style.gap = narrow ? '7px' : '10px'; });
+      panels.forEach((el, i) => {
+        el.style.paddingBottom = narrow ? '64px' : 'clamp(44px, 8vh, 100px)';
+        // Odd days mirror: copy on the right, cards on the left. Phones always stack copy first.
+        const flip = !narrow && i % 2 === 1;
+        const copy = el.querySelector('[data-day-copy]');
+        const cards = el.querySelector('[data-day-cards]');
+        if (copy) {
+          copy.style.order = flip ? '2' : '1';
+          copy.style.textAlign = flip ? 'right' : 'left';
+        }
+        if (cards) cards.style.order = flip ? '1' : '2';
+        el.querySelectorAll('[data-itin-desc]').forEach((d) => { d.open = !narrow; });
+        const row = el.querySelector('[data-day-row]');
+        if (row) row.style.gridTemplateColumns = narrow ? 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' : (flip ? 'minmax(0, 1fr) max-content' : 'max-content minmax(0, 1fr)');
+      });
+    };
+    layoutRail();
+
+    // ── each day's cards: staggered slide-in wrapped around a looping float
+    // Cards enter from whichever edge they sit against, like a drink pushed down the bar.
+    const cardOut = (i, k) => 'translate3d(' + (i % 2 === 1 ? -1 : 1) * (34 + k * 26) + 'px, 0, 0) scale(0.94) rotate(' + (i % 2 === 1 ? -1.6 : 1.6) + 'deg)';
+    panels.forEach((panel, i) => {
+      const slots = Array.from(panel.querySelectorAll('[data-slot]'));
+      panel._slots = slots;
+      panel._slotsIn = false;
+      panel._cardOut = (k) => cardOut(i, k);
+      slots.forEach((slot, k) => {
+        slot.style.opacity = '0';
+        slot.style.marginTop = k % 2 === 1 ? 'clamp(14px, 3vw, 30px)' : '0px';
+        slot.style.transform = cardOut(i, k);
+        slot.style.transition = 'transform 1.05s cubic-bezier(.16,.9,.24,1), opacity 0.7s ease';
+        const float = slot.querySelector('[data-slot-float]');
+        if (float) {
+          float.style.animation = 'floatCircle ' + (9 + k * 2.6).toFixed(1) + 's ease-in-out infinite';
+          float.style.animationDelay = (-k * 1.8).toFixed(1) + 's';
+        }
+      });
+    });
+
+    const geo = () => {
+      const total = Math.max(1, scroller.offsetHeight - window.innerHeight);
+      const secTop = scroller.getBoundingClientRect().top + window.scrollY;
+      return { total: total, secTop: secTop };
+    };
+    const scrollP = () => {
+      const g = geo();
+      return clamp((window.scrollY - g.secTop) / g.total, 0, 1) * N;
+    };
+    const yForP = (p) => {
+      const g = geo();
+      return Math.round(g.secTop + (p / N) * g.total);
+    };
+
+    // ── continuous render: `shown` chases the scroll position, so every wheel
+    // notch produces motion and the motion keeps flowing after the input stops.
+    let shown = scrollP();
+    const render = (p) => {
+      const last = N - 1;
+      panels.forEach((el, i) => {
+        const d = p - i; // <0 upcoming · 0..1 on stage · >1 past
+        let y, o, sc;
+        if (d < -ENTER) { y = 40; o = 0; sc = 0.965; }
+        else if (d < 0) { const t = easeOut((d + ENTER) / ENTER); y = (1 - t) * 40; o = t; sc = 0.965 + t * 0.035; }
+        else if (i === last || d < HOLD) { y = 0; o = 1; sc = 1; }
+        else if (d < HOLD + EXIT) { const t = easeInOut((d - HOLD) / EXIT); y = -t * 30; o = 1 - t; sc = 1 - t * 0.035; }
+        else { y = -30; o = 0; sc = 0.965; }
+        el.style.transform = 'translate3d(0,' + y.toFixed(2) + 'vh,0) scale(' + sc.toFixed(3) + ')';
+        el.style.opacity = o.toFixed(3);
+        el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
+
+        const wantIn = d > 0 && (i === last || d < HOLD + EXIT);
+        if (el._slotsIn !== wantIn) {
+          el._slotsIn = wantIn;
+          (el._slots || []).forEach((slot, k) => {
+            slot.style.transitionDelay = wantIn ? 0.22 + k * 0.16 + 's' : '0s';
+            slot.style.transform = wantIn ? 'none' : el._cardOut(k);
+            slot.style.opacity = wantIn ? '1' : '0';
+          });
+        }
+      });
+
+      const active = clamp(Math.round(p - REST), 0, N - 1);
+      rails.forEach((el, i) => {
+        const on = i === active;
+        el.style.opacity = on ? '1' : '0.4';
+        const dot = el.querySelector('[data-rail-dot]');
+        if (dot) dot.style.transform = on ? 'scale(1.5)' : 'scale(0.7)';
+      });
+    };
+
+    // ── gentle self-driven glide to the nearest day (never the browser's abrupt snap)
+    let glide = null;
+    let lastInput = performance.now();
+    const noteInput = () => { lastInput = performance.now(); glide = null; };
+    ['pointerdown', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, noteInput, { passive: true })
+    );
+
+    // A short push past the resting day advances one day; anything less eases back.
+    // ADVANCE is in slot-fractions, so ~0.2 of a day's scroll commits the change.
+    const ADVANCE = 0.2;
+    let restIndex = clamp(Math.round(scrollP() - REST), 0, N - 1);
+
+    const wantGlide = (now) => {
+      if (glide || now - lastInput < 220) return;
+      const g = geo();
+      const rel = window.scrollY - g.secTop;
+      if (rel < -8 || rel > g.total + 8) return;             // outside the pinned range
+      const p = scrollP();
+      if (p >= N - 1 + HOLD) return;                          // free exit ramp after the last day
+      const delta = p - (restIndex + REST);
+      // Large travel (fling, PageUp, hash jump) re-anchors to wherever the user
+      // actually landed; only small pushes step one day at a time.
+      if (Math.abs(delta) > 0.6) restIndex = clamp(Math.round(p - REST), 0, N - 1);
+      else if (delta > ADVANCE) restIndex = Math.min(restIndex + 1, N - 1);
+      else if (delta < -ADVANCE) restIndex = Math.max(restIndex - 1, 0);
+      const to = yForP(restIndex + REST);
+      const dist = Math.abs(to - window.scrollY);
+      if (dist < 3) return;
+      glide = { from: window.scrollY, to: to, start: now, dur: clamp(380 + dist * 0.85, 460, 1050) };
+    };
+
+    // ── one gesture = one page. A hard fling only ever moves to the neighbouring
+    // day; leftover momentum is swallowed. On the first/last day, scrolling outward
+    // passes straight through so it's never hard to leave the section.
+    const glideTo = (idx) => {
+      restIndex = clamp(idx, 0, N - 1);
+      const to = yForP(restIndex + REST);
+      const dist = Math.abs(to - window.scrollY);
+      lastInput = performance.now();
+      glide = dist < 3 ? null : { from: window.scrollY, to: to, start: performance.now(), dur: clamp(1000 + dist * 0.9, 1200, 1900) };
+    };
+    const ends = () => ({ top: yForP(REST), bot: yForP(N - 1 + REST) });
+    let wheelAcc = 0, wheelLock = false, lockAt = 0, lastAbs = 0, wheelTimer = null;
+    const lock = () => { wheelLock = true; lockAt = performance.now(); wheelAcc = 0; };
+    const LOCK_MIN = 1400;
+    const onWheel = (e) => {
+      if (e.ctrlKey) return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      if (!dy) return;
+      const now = performance.now();
+      const dir = dy > 0 ? 1 : -1;
+      const abs = Math.abs(dy);
+      const y = window.scrollY;
+      const { top, bot } = ends();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { if (performance.now() - lockAt >= LOCK_MIN) { wheelLock = false; wheelAcc = 0; } }, 220);
+      // a fresh, stronger push after the fling has calmed counts as a new gesture
+      if (wheelLock && now - lockAt > LOCK_MIN && abs > Math.max(20, lastAbs * 1.8)) wheelLock = false;
+      lastAbs = abs;
+      const inside = y >= top - 2 && y <= bot + 2;
+      if (!inside) {
+        // momentum from outside would fly past several days: catch it on the edge day
+        if (!wheelLock && dir > 0 && y < top - 2 && y + dy >= top - 2) { e.preventDefault(); glideTo(0); lock(); return; }
+        if (!wheelLock && dir < 0 && y > bot + 2 && y + dy <= bot + 2) { e.preventDefault(); glideTo(N - 1); lock(); return; }
+        if (wheelLock && ((dir > 0 && y < top && y + dy > top) || (dir < 0 && y > bot && y + dy < bot))) { e.preventDefault(); return; }
+        lastInput = now; glide = null;
+        return;
+      }
+      if (wheelLock || glide) { e.preventDefault(); return; }
+      if (!glide) restIndex = clamp(Math.round(scrollP() - REST), 0, N - 1);
+      const atFirst = restIndex === 0 && y <= top + 2;
+      const atLast = restIndex === N - 1 && y >= bot - 2;
+      if ((dir < 0 && atFirst) || (dir > 0 && atLast)) { lastInput = now; glide = null; return; }
+      e.preventDefault();
+      wheelAcc += dy;
+      if (Math.abs(wheelAcc) > 50) { glideTo(restIndex + dir); lock(); }
+    };
+    let tY = null, tLast = 0, tScroll = 0;
+    const onTouchStart = (e) => {
+      lastInput = performance.now(); glide = null;
+      const y = window.scrollY, { top, bot } = ends();
+      if (e.touches.length !== 1 || y < top - 2 || y > bot + 2) { tY = null; return; }
+      tY = tLast = e.touches[0].clientY; tScroll = y;
+      restIndex = clamp(Math.round(scrollP() - REST), 0, N - 1);
+    };
+    const onTouchMove = (e) => {
+      if (tY == null) { lastInput = performance.now(); return; }
+      tLast = e.touches[0].clientY;
+      const dy = tY - tLast;
+      const { top, bot } = ends();
+      if ((dy < 0 && restIndex === 0 && tScroll <= top + 2) || (dy > 0 && restIndex === N - 1 && tScroll >= bot - 2)) { tY = null; return; }
+      e.preventDefault();
+      lastInput = performance.now();
+      window.scrollTo(0, Math.round(tScroll + dy * 0.45));
+    };
+    const onTouchEnd = () => {
+      if (tY == null) return;
+      const dy = tY - tLast;
+      tY = null;
+      glideTo(Math.abs(dy) > 40 ? restIndex + (dy > 0 ? 1 : -1) : restIndex);
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+    let raf = null;
+    const frame = (now) => {
+      if (glide) {
+        const t = clamp((now - glide.start) / glide.dur, 0, 1);
+        window.scrollTo(0, Math.round(glide.from + (glide.to - glide.from) * (0.5 - 0.5 * Math.cos(Math.PI * t))));
+        if (t >= 1) glide = null;
+      } else {
+        wantGlide(now);
+      }
+
+      const target = scrollP();
+      const near = scroller.getBoundingClientRect().top < window.innerHeight * 1.5 &&
+                   scroller.getBoundingClientRect().bottom > -window.innerHeight * 0.5;
+      if (near) {
+        shown += (target - shown) * 0.08;                     // easing toward the scroll position
+        if (Math.abs(target - shown) < 0.0008) shown = target;
+        render(shown);
+      } else {
+        shown = target;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    this._onResize = () => { layoutRail(); shown = scrollP(); };
+    window.addEventListener('resize', this._onResize);
+    this._cleanupSticky = () => {
+      if (raf != null) cancelAnimationFrame(raf);
+      window.removeEventListener('resize', this._onResize);
+      ['pointerdown', 'keydown'].forEach((ev) =>
+        window.removeEventListener(ev, noteInput)
+      );
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
+    };
+  }
+
+  fillSrc() {
+    document.querySelectorAll('img[data-src]').forEach((im) => {
+      const s = im.getAttribute('data-src');
+      if (s && s.indexOf('{{') < 0 && im.getAttribute('src') !== s) im.setAttribute('src', s);
+      if (s && s.indexOf('day1-blackout') >= 0) im.style.filter = 'brightness(1.7) contrast(1.05)';
+    });
+    // Scrapbook layout: tilted, overlapping snapshots.
+    const spots = [
+      { left: '1%', top: '3%', width: '30%', rot: -5, ar: '3 / 4', pos: 'center' },
+      { left: '35%', top: '0%', width: '30%', rot: 3, ar: '3 / 4', pos: 'center 20%' },
+      { left: '2%', top: '50%', width: '54%', rot: -2, ar: '4 / 3', pos: 'center 30%' },
+      { left: '69%', top: '3%', width: '30%', rot: 4, ar: '3 / 4', pos: 'center 25%' },
+      { left: '64%', top: '46%', width: '30%', rot: -4, ar: '3 / 4', pos: 'center 30%' },
+    ];
+    document.querySelectorAll('[data-boards]').forEach((box) => {
+      box.querySelectorAll('[data-tape]').forEach((t) => t.remove());
+      const art = box.closest('article');
+      box.querySelectorAll('[data-deco], [data-disco]').forEach((n) => n.remove());
+      if (false) {
+        box.querySelectorAll('[data-deco]').forEach((n) => n.remove());
+        art.querySelectorAll(':scope > [data-deco]').forEach((n) => n.remove());
+        if (getComputedStyle(art).position === 'static') art.style.position = 'relative';
+        const NS = 'http://www.w3.org/2000/svg';
+        const shapes = {
+          sparkle: '<path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"/>',
+          heart: '<path d="M12 21 C5 15.5 1.5 12 1.5 7.6 C1.5 4.6 3.9 2.5 6.6 2.5 C8.7 2.5 10.6 3.7 12 5.6 C13.4 3.7 15.3 2.5 17.4 2.5 C20.1 2.5 22.5 4.6 22.5 7.6 C22.5 12 19 15.5 12 21 Z" fill="currentColor"/>',
+          disco: '<g fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="13" r="9"/><ellipse cx="12" cy="13" rx="4" ry="9"/><path d="M3 13h18M4.6 8.5h14.8M4.6 17.5h14.8M12 4V1"/></g>',
+          dot: '<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+          bubble: '<circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 9 A5 5 0 0 1 11 6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+        };
+        let seed = 7;
+        const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+        const tones = ['var(--secondary-main)', 'var(--primary-main)', 'var(--primary-main)'];
+        const layer = document.createElement('div');
+        layer.setAttribute('data-deco', '');
+        Object.assign(layer.style, { position: 'absolute', inset: '-16% -14%', zIndex: '0', pointerEvents: 'none', maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%)', webkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%)' });
+        const add = (kind, count, minS, maxS, minO, maxO, blurMax) => {
+          for (let k = 0; k < count; k++) {
+            const size = minS + rnd() * (maxS - minS);
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.innerHTML = shapes[kind];
+            const blur = rnd() < 0.45 ? (rnd() * blurMax).toFixed(1) : 0;
+            const op = (minO + rnd() * (maxO - minO)).toFixed(3);
+            Object.assign(svg.style, { position: 'absolute', left: (rnd() * 104 - 2) + '%', top: (rnd() * 104 - 2) + '%', width: size + 'px', height: size + 'px', color: tones[Math.floor(rnd() * tones.length)], opacity: op, filter: blur ? 'blur(' + blur + 'px)' : '', transform: 'translate(-50%, -50%) rotate(' + Math.round(rnd() * 40 - 20) + 'deg)', overflow: 'visible' });
+            layer.appendChild(svg);
+            if (!svg.animate) continue;
+            const base = svg.style.transform, d = 2600 + rnd() * 2600, delay = rnd() * 3000;
+            if (kind === 'sparkle') svg.animate([{ opacity: op * 0.35, transform: base + ' scale(0.85) rotate(0deg)' }, { opacity: Math.min(op * 1.6, 0.6), transform: base + ' scale(1.15) rotate(20deg)' }, { opacity: op * 0.35, transform: base + ' scale(0.85) rotate(0deg)' }], { duration: d * 0.7, iterations: Infinity, easing: 'ease-in-out', delay });
+            else if (kind === 'bubble') svg.animate([{ transform: base + ' translateY(30px)', opacity: 0 }, { opacity: op, offset: 0.15 }, { opacity: op, offset: 0.8 }, { transform: base + ' translateY(-140px)', opacity: 0 }], { duration: 7000 + rnd() * 6000, iterations: Infinity, easing: 'linear', delay: -rnd() * 9000 });
+            else if (kind === 'heart') svg.animate([{ transform: base + ' translateY(0) scale(1)' }, { transform: base + ' translateY(-6px) scale(1.04)' }, { transform: base + ' translateY(0) scale(1)' }], { duration: d * 1.6, iterations: Infinity, easing: 'ease-in-out', delay });
+            else if (kind === 'dot') svg.animate([{ opacity: op }, { opacity: op * 0.4 }, { opacity: op }], { duration: d, iterations: Infinity, easing: 'ease-in-out', delay });
+            else svg.animate([{ transform: base + ' rotate(-8deg)' }, { transform: base + ' rotate(8deg)' }, { transform: base + ' rotate(-8deg)' }], { duration: 6000, iterations: Infinity, easing: 'ease-in-out', delay });
+          }
+        };
+        add('bubble', 55, 10, 40, 0.18, 0.34, 1.5);
+        add('dot', 40, 5, 14, 0.1, 0.22, 2);
+        add('sparkle', 75, 14, 44, 0.22, 0.42, 0);
+        add('heart', 10, 12, 26, 0.1, 0.18, 1);
+        box.insertBefore(layer, box.firstChild);
+        box.querySelectorAll('[data-disco]').forEach((n) => n.remove());
+        const ball = (id, left, top, size, dur, delay) => {
+          const w = document.createElement('div');
+          w.setAttribute('data-disco', '');
+          Object.assign(w.style, { position: 'absolute', left, top, width: size, aspectRatio: '1 / 1.5', zIndex: '0', pointerEvents: 'none', opacity: '0.55' });
+          const glints = [[30, 52], [62, 40], [48, 72], [70, 64]].map(([x, y], k) => '<path transform="translate(' + x + ' ' + y + ')" d="M0 -7 C0.6 -1.2 1.2 -0.6 7 0 C1.2 0.6 0.6 1.2 0 7 C-0.6 1.2 -1.2 0.6 -7 0 C-1.2 -0.6 -0.6 -1.2 0 -7 Z" fill="#fff"><animate attributeName="opacity" values="0;0.95;0" dur="' + (1.8 + k * 0.5) + 's" begin="' + (delay + k * 0.7) + 's" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values="0.6;1.1;0.6" dur="' + (1.8 + k * 0.5) + 's" begin="' + (delay + k * 0.7) + 's" repeatCount="indefinite"/></path>').join('');
+          w.innerHTML = '<svg viewBox="0 0 100 150" width="100%" height="100%" style="overflow: visible;"><defs>'
+            + '<pattern id="' + id + 't" width="10" height="9" patternUnits="userSpaceOnUse"><rect x="0.6" y="0.6" width="8.8" height="7.8" rx="1" fill="var(--secondary-main)" fill-opacity="0.55"/><rect x="0.6" y="0.6" width="8.8" height="7.8" rx="1" fill="#fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0.7;0" dur="2.4s" begin="' + delay + 's" repeatCount="indefinite"/></rect>'
+            + '<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="20 0" dur="' + dur + 's" repeatCount="indefinite"/></pattern>'
+            + '<pattern id="' + id + 'u" width="20" height="18" patternUnits="userSpaceOnUse"><rect x="10.6" y="9.6" width="8.8" height="7.8" rx="1" fill="#fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;0.85;0" dur="3.1s" begin="' + (delay + 0.9) + 's" repeatCount="indefinite"/></rect><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="20 0" dur="' + dur + 's" repeatCount="indefinite"/></pattern>'
+            + '<radialGradient id="' + id + 's" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="var(--secondary-main)" stop-opacity="0.45"/></radialGradient>'
+            + '<clipPath id="' + id + 'c"><circle cx="50" cy="100" r="44"/></clipPath></defs>'
+            + '<line x1="50" y1="0" x2="50" y2="56" stroke="var(--secondary-main)" stroke-opacity="0.5" stroke-width="1"/>'
+            + '<g clip-path="url(#' + id + 'c)"><circle cx="50" cy="100" r="44" fill="var(--primary-main)" fill-opacity="0.35"/><rect x="0" y="50" width="100" height="100" fill="url(#' + id + 't)"/><rect x="0" y="50" width="100" height="100" fill="url(#' + id + 'u)"/><circle cx="50" cy="100" r="44" fill="url(#' + id + 's)"/></g>'
+            + '<circle cx="50" cy="100" r="44" fill="none" stroke="var(--secondary-main)" stroke-opacity="0.35" stroke-width="1"/>'
+            + '<g transform="translate(0 50)">' + glints + '</g></svg>';
+          box.insertBefore(w, layer.nextSibling);
+        };
+        ball('dbL', '-7%', '58%', 'clamp(64px, 8.5vw, 120px)', 6, 0);
+        ball('dbR', '90%', '40%', 'clamp(52px, 7vw, 100px)', 7.5, 1.2);
+      }
+      if (box.hasAttribute('data-hero')) return;
+      box.querySelectorAll('[data-sticker]').forEach((n) => n.remove());
+      if (!box._sparkles) {
+        box._sparkles = true;
+        const NS = 'http://www.w3.org/2000/svg';
+        let seed = 11;
+        const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+        const layer = document.createElement('div');
+        layer.setAttribute('data-sparkles', '');
+        Object.assign(layer.style, { position: 'absolute', inset: '-8% -6%', zIndex: '0', pointerEvents: 'none' });
+        for (let k = 0; k < 26; k++) {
+          const s = 10 + rnd() * 18, op = 0.18 + rnd() * 0.22;
+          const svg = document.createElementNS(NS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.innerHTML = '<path d="M12 2 C12.6 9 15 11.4 22 12 C15 12.6 12.6 15 12 22 C11.4 15 9 12.6 2 12 C9 11.4 11.4 9 12 2 Z" fill="currentColor"/>';
+          Object.assign(svg.style, { position: 'absolute', left: (rnd() * 100) + '%', top: (rnd() * 100) + '%', width: s + 'px', height: s + 'px', color: rnd() < 0.5 ? 'var(--secondary-main)' : 'var(--primary-main)', opacity: op.toFixed(2) });
+          layer.appendChild(svg);
+          if (svg.animate) svg.animate([{ opacity: op * 0.3, transform: 'scale(0.85) rotate(0deg)' }, { opacity: Math.min(op * 1.5, 0.5), transform: 'scale(1.1) rotate(20deg)' }, { opacity: op * 0.3, transform: 'scale(0.85) rotate(0deg)' }], { duration: 2200 + rnd() * 2400, iterations: Infinity, easing: 'ease-in-out', delay: rnd() * 3000 });
+        }
+        box.insertBefore(layer, box.firstChild);
+      }
+      if (false) {
+        [
+          { e: '🖤', left: '20%', top: '6%', rot: -14 },
+          { e: '✨', left: '28%', top: '54%', rot: 12 },
+          { e: '🍸', left: '62%', top: '54%', rot: 10 },
+          { e: '🪩', left: '94%', top: '54%', rot: -8 },
+        ].forEach((s) => {
+          const el = document.createElement('span');
+          el.setAttribute('data-sticker', '');
+          el.setAttribute('aria-hidden', 'true');
+          el.textContent = s.e;
+          Object.assign(el.style, { position: 'absolute', left: s.left, top: s.top, zIndex: '6', fontSize: 'clamp(26px, 3vw, 42px)', lineHeight: '1', transform: 'rotate(' + s.rot + 'deg)', pointerEvents: 'none', filter: 'drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 6px rgba(0,0,0,0.18))' });
+          box.appendChild(el);
+        });
+      }
+      Array.from(box.querySelectorAll('img')).forEach((im, i) => {
+        const sp = spots[i % spots.length];
+        // Magazine collage: one big hero photo, smaller ones around it.
+        const areas = ['1 / 3 / 2 / 4', '2 / 3 / 3 / 4', '1 / 1 / 4 / 3', '3 / 3 / 4 / 4', '3 / 3 / 4 / 4'];
+        const focus = ['center', 'center 20%', 'center bottom', 'center 35%', 'center 35%'];
+        const shape = [
+          { radius: '999px 999px 4px 4px' },
+          { radius: '50%', square: true },
+          { radius: '999px 999px 6px 6px' },
+          { radius: '999px' },
+          { radius: '50%', square: true },
+        ];
+        const sq = shape[i % shape.length].square;
+        Object.assign(box.style, { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gridTemplateRows: 'repeat(3, minmax(0, 1fr))', height: 'min(72svh, 680px)', columnGap: 'clamp(14px, 2vw, 28px)', gap: 'clamp(6px, 0.9vw, 12px)' });
+        Object.assign(im.style, { position: 'relative', left: '', top: '', width: '100%', height: '100%', maxHeight: '', minHeight: '0', aspectRatio: '', gridArea: areas[i % areas.length], zIndex: '1', objectFit: 'cover', objectPosition: focus[i % focus.length], padding: '0', border: 'clamp(4px, 0.5vw, 6px) solid #fff', borderRadius: '2px', transform: ['rotate(5deg) translate(-6%, 2%)', 'rotate(-4deg) translate(10%, 0)', 'none', 'rotate(3deg) translate(-10%, -4%)', 'none'][i % 5], zIndex: String(2 + i), maxWidth: '100%', padding: '0', boxShadow: '0 12px 28px color-mix(in srgb, var(--secondary-main) 20%, transparent)' });
+        if (i === 2) Object.assign(im.style, { objectFit: 'contain', objectPosition: 'center 30%', height: '82%', alignSelf: 'start', marginTop: '5%', border: '0', borderRadius: '0', background: 'transparent', boxShadow: 'none', filter: 'drop-shadow(0 18px 26px color-mix(in srgb, var(--secondary-main) 22%, transparent))' });
+        if (im.getAnimations) im.getAnimations().forEach((an) => an.cancel());
+        if (false) {
+          im.addEventListener('mouseenter', () => { im.style.transform = 'rotate(0deg) scale(1.06)'; im.style.zIndex = '9'; });
+          im.addEventListener('mouseleave', () => { im.style.transform = 'rotate(' + sp.rot + 'deg)'; im.style.zIndex = String(i + 1); });
+        }
+      });
+    });
+  }
+
+  renderVals() {
+    const device = this.deviceName();
+    const size = device === 'mobile' ? [390, 844] : [820, 1100];
+    return {
+      girls: (this.props.girls || GIRLS).map((g) => ({ ...g, hasPhoto: !!g.image })),
+      brides: (this.props.girls || GIRLS).filter((g) => g.role === 'Bride').map((g) => ({ ...g, hasPhoto: !!g.image })),
+      crew: (this.props.girls || GIRLS).filter((g) => g.role !== 'Bride').map((g) => ({ ...g, hasPhoto: !!g.image })),
+      days: (this.props.days || DAYS).map((d) => ({ ...d, isTable: !d.goodbye, isGoodbye: !!d.goodbye, hasNote: !!d.note, rows: (d.rows || []).map((r) => ({ ...r, rowClass: r.badge === 'Theme Night' ? 'itin-night' : '', hasBadge: !!r.badge, hasDesc: !!r.desc, hasTheme: !!r.theme })), themes: (d.themes || []).map((t) => ({ ...t, hasEvent: !!t.event, layoutClass: t.event ? 'wt-side' : '', boards: (t.boards || []).map((b) => ({ ...b, pad: b.fit === 'contain' ? '8% 6% 0' : '0', hasSrc: !!b.src, noSrc: !b.src })), hasBoards: !!(t.boards && t.boards.length), noBoards: !(t.boards && t.boards.length) })), isDay: !d.isWear, isWear: !!d.isWear, hasBoard: !d.hero && !!(d.boards && d.boards.length), noBoard: !d.hero && !(d.boards && d.boards.length), hasMood: !!d.hero, noMood: !d.hero, tag1: (d.tags || [])[0], tag2: (d.tags || [])[1], tag3: (d.tags || [])[2], gridTop: (d.grid || []).slice(0, 2), gridBottom: (d.grid || []).slice(2, 3), hasCaption: !!d.caption, swatches: d.colors || ['var(--background-default)', 'var(--accent-light)', 'var(--accent-main)', 'var(--secondary-main)'], slots: (d.slots || []).map((s) => ({ ...s, noImage: !s.image, cutouts: s.image ? [s.image] : [] })) })),
+      villaPhotos: this.props.villaPhotos || VILLA_PHOTOS,
+      framed: this.framed(),
+      frameSrc: typeof location !== 'undefined' ? location.pathname + '?frame=1' : '',
+      frameLabel: device === 'mobile' ? 'Mobile · 390 × 844' : 'Tablet · 820 × 1100',
+      frameStyle: (() => {
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1200;
+        const z = Math.min(1, (vh * 0.84) / size[1], (vw * 0.86) / size[0]);
+        return 'width: ' + size[0] + 'px; height: ' + size[1] + 'px; zoom: ' + z.toFixed(3) + '; border: 0; border-radius: 18px; background: var(--primary-main); display: block;';
+      })(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
