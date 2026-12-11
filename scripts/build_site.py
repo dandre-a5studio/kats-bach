@@ -46,6 +46,9 @@ HEAD = f'''<meta charset="utf-8">
 
 def main():
     s = SRC.read_text(encoding='utf-8')
+    if __import__('re').search(r'/_blob/[0-9a-f]+', s):
+        raise SystemExit('the design file contains canvas upload addresses (/_blob/...), which do not load on the live site.\n'
+                         'Copy the design back from the canvas with:  python3 scripts/canvas.py pull <canvas Main.dc.html>')
     assert s.count('<meta charset="utf-8">') == 1, 'expected one <meta charset> in the design file'
     s = s.replace('<meta charset="utf-8">', HEAD, 1)
     s = s.replace("'public/", "'assets/").replace('"public/', '"assets/').replace('(public/', '(assets/')

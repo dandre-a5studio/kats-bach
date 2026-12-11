@@ -3,80 +3,67 @@
 The trip website for Katlin's bachelorette weekend in Cabo San Lucas, January 14–17, 2027.
 
 **Live site:** https://kats-bach.vercel.app
+**Design canvas:** "Kats Bach", https://claude.ai/code/artifact/733764c8-d9bf-4275-b511-58c8a27434f2 (private to Drew's current Claude account)
 
 ---
 
-## There are two versions of this site. Know which one you're editing.
+## How it fits together
 
 | | **The design** | **The website** |
 |---|---|---|
-| What it is | The editable page, in Claude's design editor | The published copy that guests see |
-| Where it lives | Claude design page "Kats Cabo Crew – Playground v3" in Drew's Claude account: https://claude.ai/artifact/B6NKYemggEtNDAwod3dpqX (private to that account). A copy of its source is in this repo under `design/`. | This repo: `index.html`, `support.js`, `vendor/`, `assets/`, icons |
-| Who edits it | Anyone, visually, in the design editor | Nobody by hand. It's **generated** from the design. |
+| What it is | The page as you edit it, on a Claude design canvas | The published copy guests see |
+| In this repo | `design/Kats Cabo Crew - Playground v3.dc.html` | `index.html`, `support.js`, `vendor/`, `assets/`, icons |
+| Edited by | You, on the canvas (or Claude, on your behalf) | Nobody by hand. It's **built** from the design. |
 | Source of truth? | **Yes** | No |
 
-Changes flow one way: **design → website**. The website is built from the design. It can't be turned back into a design, so don't try to rebuild a canvas from `index.html`. If you need the design and can't open the original page, use `design/` (see "No access to the original design page" below).
+Changes flow one way: **canvas → design file → website**. Three scripts do every step, so nothing is done by hand:
 
----
+| Script | What it does |
+|---|---|
+| `scripts/canvas.py` | Puts the design on a canvas (`prepare`, `map`, `build`) and brings it back (`pull`). |
+| `scripts/build_site.py` | Builds `index.html` from the design file. |
+| `scripts/check_site.py` | Checks the site is ready to push: up to date, every picture loads, nothing scrolls sideways on a phone. |
 
-## How to change the site
+The older canvas "Kats Cabo Crew – Playground v3" (in Drew's previous Claude account) is **retired**. Don't copy from it.
 
-1. **Edit the design.** Open Playground v3 and make the change there.
-2. **Copy the design source into this repo.** Download or copy the page `Kats Cabo Crew - Playground v3.dc.html` (and `support.js` if it changed) into `design/`, replacing the old copy. Add any new images to `assets/`, at the same path the design uses under `public/` (for example, the design's `public/wear/fiesta-1.jpeg` goes in `assets/wear/fiesta-1.jpeg`).
-3. **Build the website:**
-   ```sh
-   python3 scripts/build_site.py
-   ```
-   This rewrites `index.html`. It fails with a list if the design uses an image that isn't in `assets/`.
-4. **Commit and push to `main`.** Vercel deploys automatically within about a minute.
+## Asking Claude to work on it
 
-To only fix a typo, you can edit `design/Kats Cabo Crew - Playground v3.dc.html` directly and run step 3. Do the same edit on the design page too, or the next copy from it will undo your fix.
+From any Claude account, attach this repo and say what you want. `CLAUDE.md` tells Claude exactly how to:
 
----
+- **open the site on a canvas**: the linked canvas if this account can open it, otherwise a new one, set up in one pass with all its photos;
+- **make changes** on the canvas;
+- **deploy**: bring the canvas back into the repo, build, check, and push to `main`. Claude asks before pushing.
 
-## How it's deployed
+Why a new canvas takes a few steps: on a canvas, every photo has to be uploaded to that canvas, and uploads belong to one canvas in one account. `canvas.py` lists what to upload, matches the uploads to the photos by their content, and writes the page with the right addresses. `design/canvas-link.json` records which canvas the repo is linked to and its upload ids.
 
-- **Host:** Vercel, project **`kats-bach`** in the team *drewandre's projects*, linked to this repo's `main` branch.
-- **Every push to `main` goes live.** Other branches get preview URLs.
-- **No build step on Vercel.** Framework preset is "Other", with no build command, and the output directory is the repo root. Vercel serves the files as they are, so `index.html` must already be built (step 3 above) before you push.
-- **Python 3 is only needed on your machine,** to run the build script. There are no dependencies.
+## Deploying
 
----
+- **Host:** Vercel, project **`kats-bach`** in *drewandre's projects*, linked to this repo's `main` branch. (`kats-bach-9zzf` is a duplicate project on the same repo and can be deleted.)
+- **Every push to `main` goes live** within about a minute. Other branches get preview URLs.
+- **No build step on Vercel** (preset "Other", output = repo root), so `index.html` must be built before pushing. `check_site.py` catches a stale one.
+- Only Python 3 is needed to build. The browser check in `check_site.py` uses Playwright if it's installed.
 
 ## What's in this repo
 
 | Path | What it is |
 |---|---|
-| `index.html` | **Generated.** The website page. Don't edit by hand; run `scripts/build_site.py`. |
-| `support.js` | The small runtime that draws the page. It's the design's `support.js` with its three `unpkg.com` links pointed at `vendor/`. |
-| `vendor/` | React 18.3.1 and Babel 7.29.0, bundled so the site doesn't depend on a CDN. Licenses are in `vendor/THIRD-PARTY-NOTICES.txt`. |
-| `assets/` | All photos and drawings: crew, villa, rooms, outfit mood boards, palms, and the Sunday photo. |
-| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icon: a palm tree in the site's colors. |
-| `og-image.jpg` | The preview image shown when the link is shared (1200×630, the hero). |
-| `design/` | **The design source:** a copy of the Playground v3 page, its `support.js`, and `compat.json`. This is what you edit and build from. |
-| `scripts/build_site.py` | Design → website. Adds the title, icon and share tags, and rewrites `public/` → `assets/`. |
-| `scripts/make_canvas_project.py` | Repo → an editable design project folder. See the next section. |
-| `CLAUDE.md` | Instructions for AI agents working in this repo. |
-
----
-
-## No access to the original design page (for example, from another Claude account)
-
-The design page is private to the account that made it. To work on the design from somewhere else, either:
-
-- **Share it.** Open the design page in Drew's account and share it with the other account. This is the best option: you keep editing the real thing.
-- **Recreate it from the repo:**
-  ```sh
-  python3 scripts/make_canvas_project.py      # writes out/canvas/project/
-  ```
-  This puts the design page, `support.js`, `compat.json` and every image (as `public/`) in the layout a Claude design canvas expects. Publish those files onto a new canvas.
-
----
+| `index.html` | **Generated.** The website page. Don't edit by hand. |
+| `support.js` | The runtime that draws the page: the design's `support.js` with its three unpkg.com links pointed at `vendor/`. |
+| `vendor/` | React 18.3.1 and Babel 7.29.0, so the site doesn't depend on a CDN. Licenses in `vendor/THIRD-PARTY-NOTICES.txt`. |
+| `assets/` | All photos and drawings. The design calls this folder `public/`. |
+| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.jpg` | Tab icon, home-screen icon and link-preview image. |
+| `design/…v3.dc.html` | **The design**, with `public/` photo paths. |
+| `design/canvas-link.json` | The linked canvas and its photo upload ids. |
+| `design/canvas-images/` | `.webp` copies of the villa photos, for canvases (they refuse `.avif`). |
+| `design/support.js`, `design/compat.json` | The design's original runtime and export record. |
+| `scripts/` | `canvas.py`, `build_site.py`, `check_site.py` (above). |
+| `CLAUDE.md` | Step-by-step instructions for Claude. |
 
 ## Gotchas
 
-- **Never add a top-level `public/` folder.** With the "Other" preset, Vercel serves `public/` *as the entire site*, which hides `index.html` and gives a 404 on the homepage. That's why the website keeps images in `assets/`, even though the design calls the folder `public/`. The build script handles the rename.
-- **Sections are sized "one screen tall"** (`min-height: 100svh`): the hero, the rooms, and each itinerary and What to Wear page. In a browser that means one screen. On a design canvas the artboard *is* the screen, so an artboard set to the whole page's height (for example 14,000 px) stretches every one of those sections to that height. Give the artboard a normal screen height (about 900 px) and let the page scroll.
-- **Sticky itinerary scroll is a switch, and it's off.** The design has a Tweaks setting, `stickyScroll` (default `false`). When it's on, the itinerary pins to the screen and swipes from day to day; when it's off, the days stack and scroll normally. Leave it off unless asked.
-- **Fonts:** the headings use Luxurious Script and Over the Rainbow, and body text uses Gilda Display, all from Google Fonts. The PDF's body font, "The Seasons", is a paid font that can't be used on the web; Gilda Display stands in for it.
-- **The site is public.** Anyone with the link sees the photos and the villa address. Vercel can add a password (Settings → Deployment Protection) if that changes.
+- **Never add a top-level `public/` folder.** Vercel would serve it as the entire site and the homepage would 404.
+- **Sections are one screen tall** (`100svh`). On a canvas the artboard *is* the screen, so the artboard stays 1440×900; press Play on it to scroll the whole page.
+- **Safari's pink bars** come from the page background (pink), not `theme-color`: Safari 26 ignores that tag.
+- **Sticky itinerary scroll** is a Tweaks switch (`stickyScroll`), off. Leave it off unless asked.
+- **Fonts:** Luxurious Script, Over the Rainbow and Gilda Display, from Google Fonts. Gilda Display stands in for the PDF's paid font, "The Seasons".
+- **The site is public.** Anyone with the link sees the photos and the villa address. Vercel can add a password (Settings → Deployment Protection).
