@@ -102,7 +102,8 @@
      One theme with an event (Thursday): name + photos on the left, event + words on the right. */
   .wear-theme { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(10px, 2vh, 22px); width: 100%; }
   .wear-theme .wt-media { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 16px); }
-  .wear-theme .mood-grid { grid-auto-rows: minmax(0, 1fr); width: min(100%, max(256px, calc((100svh - 420px) * 0.8)), 640px); height: auto; aspect-ratio: 4 / 5; }
+  .wear-theme .mood-grid { grid-auto-rows: minmax(0, 1fr); width: min(100%, 42vw, 640px); height: clamp(400px, calc(100svh - 300px), 1000px); aspect-ratio: auto; } /* every board sized like Rip To Her Last Name */
+  .wear-theme:not(.wt-side) .wt-media { align-self: stretch; width: 100%; }
   .wear-theme .wt-copy { max-width: 34ch; }
   .wear-theme.wt-side { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; column-gap: clamp(28px, 4vw, 80px); grid-column: 1 / -1; }
   .wear-theme.wt-side { align-items: start; }
@@ -115,7 +116,7 @@
     .wear-theme.wt-side .wt-media { padding-left: 0; }
     .wear-theme.wt-side .mood-grid { width: 100%; height: min(120vw, 70svh); }
     .wear-theme.wt-side .wt-copy { padding-top: 0; }
-    .wear-theme .mood-grid { height: min(110vw, 62svh); }
+    .wear-theme .mood-grid { width: 100%; height: min(120vw, 70svh); }
   }
   @media (max-width: 760px) {
     .itin-head { display: none !important; }
@@ -535,14 +536,14 @@
           </sc-if>
           <sc-if value="{{ day.isWear }}" hint-placeholder-val="{{ false }}">
           <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: var(--primary-main);"></div>
-          <div style="width: 100%; max-width: 1240px; align-self: stretch; display: flex; flex-direction: column; gap: clamp(18px, 4vh, 48px); color: var(--secondary-main);">
+          <div style="width: 100%; max-width: 1360px; align-self: stretch; display: flex; flex-direction: column; gap: clamp(18px, 4vh, 48px); color: var(--secondary-main);">
             <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;">
               <h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 80px); font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.95;">What to Wear</h2>
               <div style="display: flex; align-items: center; gap: clamp(10px, 1.6vw, 24px);">
                 <span style="font-size: clamp(14px, 1.6vw, 22px); letter-spacing: 0.02em; text-transform: uppercase;">{{ day.date }}</span>
               </div>
             </header>
-            <div class="wear-themes" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(40px, 8vw, 160px); align-items: start; justify-items: center;">
+            <div class="wear-themes" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(40px, 3vw, 60px) clamp(24px, 3vw, 60px); align-items: start; justify-items: center;">
               <sc-for list="{{ day.themes }}" as="t" hint-placeholder-count="2">
                 <div class="wear-theme {{ t.layoutClass }}">
                   <div class="wt-media">
