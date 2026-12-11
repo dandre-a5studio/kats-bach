@@ -78,7 +78,7 @@
   /* Theme Night rows: soft pink highlight, text stays lined up with the other rows */
   .itin-row.itin-night { background: var(--primary-main); border-radius: 14px; border-bottom-color: transparent !important; margin: 6px -16px; position: relative; padding-left: 16px !important; padding-right: 16px !important; }
   /* the same divider line the other rows have, under the pink block */
-  .itin-row.itin-night::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: -7px; height: 1px; background: color-mix(in srgb, var(--accent-main) 60%, transparent); }
+  .itin-row.itin-night::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: -7px; height: 0; border-top: 1px solid color-mix(in srgb, var(--accent-main) 60%, transparent); } /* a border, like the other rows: phones always draw it */
   .mood-grid > * { min-width: 0; }
   /* What to Wear themes. Two themes: each centered in its half (name, photos, words).
      One theme with an event (Thursday): name + photos on the left, event + words on the right. */
@@ -765,7 +765,7 @@ const DAYS = [
   {
     name: 'Saturday', short: 'Sat', date: 'January 16, 2027',
     rows: [
-      { time: '9:00 – 11:00 AM', event: 'Quick Breakfast at the Villa or Head to Coffee Shop', desc: 'Light breakfast at the villa + get all packed up for our boat day! If we have time, we can head to coffee shop before boat day.' },
+      { time: '9:00 – 11:00 AM', event: 'Quick Brkfast at the Villa or Head to Coffee Shop', desc: 'Light breakfast at the villa + get all packed up for our boat day! If we have time, we can head to coffee shop before boat day.' },
       { time: '11:15 AM – 2:30 PM', badge: 'Theme Day', event: 'Boat Day', desc: 'Sailing out to sea, we will have lunch + drinks on the boat! To pack: sunscreen, coverups, hats, portable charger, change of clothes if you wish, towels. Optional: jet ski after boat day.', theme: 'Last Splash ~ see next page' },
       { time: '7:15 PM', badge: 'Theme Night', event: 'Private Dinner at the Villa', desc: 'Final dinner at home prepared by private chef.', theme: 'Wear your pajamas (provided by the bride)' },
       { time: '9:30 – 11:30 PM', event: 'Games & Drinks', desc: 'After dinner hang out at the house, play some games + reminisce about our beautiful bride :’)', theme: 'Wear your pajamas (provided by the bride)' },
