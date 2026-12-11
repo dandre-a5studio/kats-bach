@@ -154,7 +154,7 @@
   @media (max-width: 640px) {
     .hero-palm-tall { width: 55vw !important; right: -12% !important; bottom: -2% !important; opacity: 0.75 !important; }
     .hero-palm-short { width: 21vw !important; right: 32vw !important; opacity: 0.65 !important; }
-    .hero-title-wrap { justify-content: flex-end !important; padding-top: 0 !important; min-width: 0; height: calc(60svh - 44px); padding-bottom: 7svh; box-sizing: border-box; }
+    .hero-title-wrap { justify-content: flex-end !important; padding-top: 0 !important; min-width: 0; height: calc(102svh - 82.35vw - 42px); padding-bottom: 20px; box-sizing: border-box; }
     .hero-title { font-size: clamp(84px, 24.5vw, 104px) !important; }
     .hero-title-indent { padding-left: 0.1em !important; }
   }
@@ -560,7 +560,6 @@
                     </sc-if>
                   </div>
                   <div class="wt-copy">
-                    <sc-if value="{{ t.hasEvent }}" hint-placeholder-val="{{ false }}"><div style="font-size: clamp(24px, 2.7vw, 42px); text-transform: uppercase; line-height: 1.1; margin-bottom: clamp(10px, 2vh, 22px);">{{ t.event }}</div></sc-if>
                     <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}</p>
                   </div>
                 </div>
