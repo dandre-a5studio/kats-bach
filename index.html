@@ -154,7 +154,7 @@
   /* Hero on phones: palms smaller and lower so they sit under the title, not behind it; bigger text */
   @media (max-width: 640px) {
     .hero-palm-tall { width: 55vw !important; right: -12% !important; bottom: -2% !important; opacity: 0.75 !important; }
-    .hero-palm-short { width: 21vw !important; right: 40vw !important; opacity: 0.65 !important; }
+    .hero-palm-short { width: 21vw !important; right: 32vw !important; opacity: 0.65 !important; }
     .hero-title-wrap { justify-content: flex-start !important; padding-top: 28px !important; min-width: 0; }
     .hero-title { font-size: clamp(84px, 24.5vw, 104px) !important; }
     .hero-title-indent { padding-left: 0.1em !important; }
@@ -194,6 +194,11 @@
     .cost-main tbody td:nth-child(n+3), .cost-extra tbody td:nth-child(n+2) { grid-column: 1 / -1; font-size: 0.92em; }
     .cost-sheet tbody td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: #a0556b; }
   }
+  /* Birds a bit bigger on phones */
+  @media (max-width: 640px) {
+    .hero-bird-1 { width: 46px !important; } .hero-bird-2 { width: 32px !important; } .hero-bird-3 { width: 24px !important; }
+    .hero-bird-4 { width: 38px !important; } .hero-bird-5 { width: 27px !important; } .hero-bird-6 { width: 20px !important; }
+  }
 </style>
 </helmet>
 
@@ -212,10 +217,10 @@
 <div data-site-root="" style="font-weight: 400; background: var(--background-default); color: var(--secondary-main); font-family: 'Gilda Display', Georgia, serif;">
 
   <section data-screen-label="Hero" style="position: relative; min-height: 100svh; background-color: var(--background-default); background-image: var(--stripes); overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(22px, 4vw, 54px); box-sizing: border-box;">
-    <div aria-hidden="true" class="hero-palm-tall" style="position: absolute; right: -8%; bottom: -1%; width: min(78vw, clamp(430px, 46vw, 760px)); aspect-ratio: 712 / 1066; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('assets/palm-tall.svg'); mask-image: url('assets/palm-tall.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 60% 100%; animation: sway 8s ease-in-out 0s infinite alternate; opacity: 0.9; pointer-events: none;"></div>
-    <div aria-hidden="true" class="hero-palm-short" style="position: absolute; right: calc(min(78vw, clamp(430px, 46vw, 760px)) * 0.58); bottom: 0; width: min(24vw, clamp(190px, 20vw, 300px)); aspect-ratio: 282 / 494; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('assets/palm-short.svg'); mask-image: url('assets/palm-short.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 50% 100%; animation: swaySoft 6.5s ease-in-out 0.4s infinite alternate; opacity: 0.8; pointer-events: none;"></div>
+    <div aria-hidden="true" class="hero-palm-tall" style="position: absolute; z-index: 1; right: -8%; bottom: -1%; width: min(78vw, clamp(430px, 46vw, 760px)); aspect-ratio: 712 / 1066; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('assets/palm-tall.svg'); mask-image: url('assets/palm-tall.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 60% 100%; animation: sway 8s ease-in-out 0s infinite alternate; opacity: 0.9; pointer-events: none;"></div>
+    <div aria-hidden="true" class="hero-palm-short" style="position: absolute; right: calc(min(78vw, clamp(430px, 46vw, 760px)) * 0.34); bottom: 0; width: min(24vw, clamp(190px, 20vw, 300px)); aspect-ratio: 282 / 494; background-color: color-mix(in srgb, var(--secondary-main) 72%, var(--primary-main)); -webkit-mask-image: url('assets/palm-short.svg'); mask-image: url('assets/palm-short.svg'); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transform-origin: 50% 100%; animation: swaySoft 6.5s ease-in-out 0.4s infinite alternate; opacity: 0.8; pointer-events: none;"></div>
 
-      <div style="position: absolute; top: 11%; left: 0; width: clamp(30px, 3.4vw, 52px); color: var(--secondary-main); opacity: 0.75; pointer-events: none; animation: glide 34s linear 0s infinite;">
+      <div class="hero-bird hero-bird-1" style="position: absolute; top: 11%; left: 0; width: clamp(30px, 3.4vw, 52px); color: var(--secondary-main); opacity: 0.75; pointer-events: none; animation: glide 34s linear 0s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.62s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
@@ -227,7 +232,7 @@
           </svg>
         </div>
       </div>
-      <div style="position: absolute; top: 19%; left: 0; width: clamp(20px, 2.2vw, 34px); color: var(--secondary-main); opacity: 0.55; pointer-events: none; animation: glide 46s linear -20s infinite;">
+      <div class="hero-bird hero-bird-2" style="position: absolute; top: 19%; left: 0; width: clamp(20px, 2.2vw, 34px); color: var(--secondary-main); opacity: 0.55; pointer-events: none; animation: glide 46s linear -20s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.78s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
@@ -239,7 +244,7 @@
           </svg>
         </div>
       </div>
-      <div style="position: absolute; top: 7%; left: 0; width: clamp(15px, 1.6vw, 25px); color: var(--secondary-main); opacity: 0.4; pointer-events: none; animation: glide 58s linear -38s infinite;">
+      <div class="hero-bird hero-bird-3" style="position: absolute; top: 7%; left: 0; width: clamp(15px, 1.6vw, 25px); color: var(--secondary-main); opacity: 0.4; pointer-events: none; animation: glide 58s linear -38s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.9s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
@@ -252,7 +257,7 @@
         </div>
       </div>
 
-      <div style="position: absolute; top: 15%; left: 0; width: clamp(24px, 2.8vw, 42px); color: var(--secondary-main); opacity: 0.62; pointer-events: none; animation: glide 40s linear -9s infinite;">
+      <div class="hero-bird hero-bird-4" style="position: absolute; top: 15%; left: 0; width: clamp(24px, 2.8vw, 42px); color: var(--secondary-main); opacity: 0.62; pointer-events: none; animation: glide 40s linear -9s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.7s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
@@ -264,7 +269,7 @@
           </svg>
         </div>
       </div>
-      <div style="position: absolute; top: 24%; left: 0; width: clamp(17px, 1.9vw, 29px); color: var(--secondary-main); opacity: 0.46; pointer-events: none; animation: glide 52s linear -30s infinite;">
+      <div class="hero-bird hero-bird-5" style="position: absolute; top: 24%; left: 0; width: clamp(17px, 1.9vw, 29px); color: var(--secondary-main); opacity: 0.46; pointer-events: none; animation: glide 52s linear -30s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 0.84s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
@@ -276,7 +281,7 @@
           </svg>
         </div>
       </div>
-      <div style="position: absolute; top: 4%; left: 0; width: clamp(12px, 1.3vw, 20px); color: var(--secondary-main); opacity: 0.32; pointer-events: none; animation: glide 66s linear -50s infinite;">
+      <div class="hero-bird hero-bird-6" style="position: absolute; top: 4%; left: 0; width: clamp(12px, 1.3vw, 20px); color: var(--secondary-main); opacity: 0.32; pointer-events: none; animation: glide 66s linear -50s infinite;">
         <div style="position: relative; width: 100%; aspect-ratio: 40 / 16;">
           <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%; animation: wingsUp 1s steps(1, end) infinite;">
             <path d="M 2 13 Q 11 2 20 9"></path>
