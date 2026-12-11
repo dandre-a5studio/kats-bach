@@ -545,7 +545,7 @@
                     </sc-if>
                   </div>
                   <div class="wt-copy">
-                    <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}<sc-if value="{{ t.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ t.linkHref }}" target="_blank" rel="noopener" style="color: var(--secondary-main); text-decoration: underline; text-underline-offset: 3px;" style-hover="color: var(--accent-ink);">{{ t.linkText }}</a>{{ t.textAfter }}</sc-if></p>
+                    <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}<sc-if value="{{ t.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ t.linkHref }}" target="_blank" rel="noopener" style="color: var(--secondary-main); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 3px;" style-hover="color: var(--accent-ink);">{{ t.linkText }}</a>{{ t.textAfter }}</sc-if></p>
                   </div>
                 </div>
               </sc-for>
@@ -605,7 +605,7 @@
         </div>
       </div>
       <p style="margin: clamp(24px, 4vh, 44px) auto 0; max-width: 70ch; white-space: pre-line; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; text-wrap: pretty; color: var(--secondary-main);">Katlin and I are working to subsidize where we can to keep the cost of the weekend as low as possible!
-Prices above may vary slightly, so check the updated sheet for the latest <a href="https://docs.google.com/spreadsheets/d/1RJ1YNWDKw8aZCe8h8UcIBE5ngopZgdmB/edit?gid=1779420637#gid=1779420637" target="_blank" rel="noopener" style="color: var(--secondary-main); text-decoration: underline; text-underline-offset: 3px;" style-hover="color: var(--accent-ink);">here</a>.</p>
+Prices above may vary slightly, so check the updated sheet for the latest <a href="https://docs.google.com/spreadsheets/d/1RJ1YNWDKw8aZCe8h8UcIBE5ngopZgdmB/edit?gid=1779420637#gid=1779420637" target="_blank" rel="noopener" style="color: var(--secondary-main); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 3px;" style-hover="color: var(--accent-ink);">here</a>.</p>
     </div>
   </section>
 
@@ -664,10 +664,13 @@ Prices above may vary slightly, so check the updated sheet for the latest <a hre
     <span style="flex: 1; height: 1px; background: var(--secondary-main); opacity: 0.35;"></span>
   </div>
 
-  <footer style="background: var(--secondary-main); color: var(--background-default); padding: clamp(50px, 8vh, 90px) clamp(22px, 4vw, 54px);">
-    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end;">
-      <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(48px, 7vw, 88px); line-height: 1;">Cabo Crew</div>
-      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; text-align: right;">Jan 14–17, 2027<br>Los Cabos, Mexico</div>
+  <footer style="background: var(--primary-main); color: var(--secondary-main); padding: clamp(50px, 8vh, 90px) clamp(22px, 4vw, 54px);">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 24px; justify-content: space-between; align-items: flex-end;">
+      <div style="max-width: 640px;">
+        <div style="font-family: 'Luxurious Script', cursive; font-size: clamp(44px, 5.5vw, 72px); line-height: 1;">To our bride, Katlin</div>
+        <p style="margin: 12px 0 0; max-width: 44ch; font-family: 'Over the Rainbow', cursive; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; color: var(--accent-ink); text-wrap: pretty;">We love you so much! Here’s to sunshine, sparkle and the best weekend before your forever. ♡</p>
+      </div>
+      <div style="font-family: 'Gilda Display', Georgia, serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; text-align: right; margin-left: auto;">Jan 14–17, 2027<br>Los Cabos, Mexico</div>
     </div>
   </footer>
 </div>
