@@ -137,7 +137,9 @@
   @media (max-width: 640px) {
     .hero-palm-tall { width: 55vw !important; right: -12% !important; bottom: -2% !important; opacity: 0.75 !important; }
     .hero-palm-short { width: 21vw !important; right: 32vw !important; opacity: 0.65 !important; }
-    .hero-title-wrap { justify-content: flex-end !important; padding-top: 0 !important; min-width: 0; height: calc(102svh - 82.35vw - 42px); padding-bottom: 20px; box-sizing: border-box; }
+    /* pinned to the big palm, not the screen height: the palm is 82.35vw tall (55vw wide, 712:1066) and sits 2% below the hero,
+       so its top is (82.35vw - 2%) above the hero bottom; the title ends 4vw below that, just into the top fronds */
+    .hero-title-wrap { position: absolute !important; left: 22px; right: 22px; bottom: calc(82.35vw - 2% - 4vw); padding: 0 !important; justify-content: flex-end !important; min-width: 0; }
     .hero-title { font-size: clamp(84px, 24.5vw, 104px) !important; }
     .hero-title-indent { padding-left: 0.1em !important; }
   }
@@ -280,7 +282,7 @@
     </div>
 
     <div class="hero-title-wrap" style="position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: clamp(20px, 6vh, 70px);">
-      <h1 class="hero-title" style="margin: 0; font-family: 'Luxurious Script', cursive; font-weight: 400; font-size: clamp(84px, 13.5vw, 220px); line-height: 0.92; color: var(--secondary-main); animation: riseIn 1.1s cubic-bezier(.2,.7,.2,1) 0.15s both;">Katlin’s<br><span class="hero-title-indent" style="display: inline-block; padding-left: 0.6em;">Bach Weekend</span></h1>
+      <h1 class="hero-title" style="margin: -0.12em -0.35em -0.18em -0.08em; padding: 0.12em 0.35em 0.18em 0.08em; font-family: 'Luxurious Script', cursive; font-weight: 400; font-size: clamp(84px, 13.5vw, 220px); line-height: 0.92; color: var(--secondary-main); animation: riseIn 1.1s cubic-bezier(.2,.7,.2,1) 0.15s both;">Katlin’s<br><span class="hero-title-indent" style="display: inline-block; padding-left: 0.6em;">Bach Weekend</span></h1>
     </div>
 
     <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
@@ -543,7 +545,7 @@
                     </sc-if>
                   </div>
                   <div class="wt-copy">
-                    <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}</p>
+                    <p style="margin: 0; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty;">{{ t.text }}<sc-if value="{{ t.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ t.linkHref }}" target="_blank" rel="noopener" style="color: var(--secondary-main); text-decoration: underline; text-underline-offset: 3px;" style-hover="color: var(--accent-ink);">{{ t.linkText }}</a>{{ t.textAfter }}</sc-if></p>
                   </div>
                 </div>
               </sc-for>
@@ -784,7 +786,7 @@ const DAYS = [
           { src: 'public/wear/splash-8.jpeg', fit: 'cover' },
           { src: 'public/wear/splash-9.jpeg', fit: 'cover' },
         ] },
-      { badge: 'Theme Night', name: 'Slumber Party Chic', text: 'Wear your pajamas. Bride will provide the pajama sets.',
+      { badge: 'Theme Night', name: 'Slumber Party Chic', text: 'Chic satin PJs in soft pink. We’ve linked a few options ', linkText: 'here', linkHref: 'https://docs.google.com/spreadsheets/d/1RJ1YNWDKw8aZCe8h8UcIBE5ngopZgdmB/edit?gid=401786791#gid=401786791', textAfter: ' for inspiration or to purchase. The bride will be wearing white PJs.',
         boards: [
           { src: 'public/wear/chic-1.jpeg', fit: 'cover' },
           { src: 'public/wear/chic-2.jpeg', fit: 'cover' },
@@ -1701,7 +1703,7 @@ class Component extends DCLogic {
       girls: (this.props.girls || GIRLS).map((g) => ({ ...g, hasPhoto: !!g.image })),
       brides: (this.props.girls || GIRLS).filter((g) => g.role === 'Bride').map((g) => ({ ...g, hasPhoto: !!g.image })),
       crew: (this.props.girls || GIRLS).filter((g) => g.role !== 'Bride').map((g) => ({ ...g, hasPhoto: !!g.image })),
-      days: (this.props.days || DAYS).map((d) => ({ ...d, isTable: !d.goodbye, isGoodbye: !!d.goodbye, hasNote: !!d.note, rows: (d.rows || []).map((r) => ({ ...r, rowClass: r.badge === 'Theme Night' ? 'itin-night' : '', hasBadge: !!r.badge, hasDesc: !!r.desc, hasTheme: !!r.theme })), themes: (d.themes || []).map((t) => ({ ...t, hasEvent: !!t.event, layoutClass: t.event ? 'wt-side' : '', boards: (t.boards || []).map((b) => ({ ...b, pad: b.fit === 'contain' ? '8% 6% 0' : '0', hasSrc: !!b.src, noSrc: !b.src })), hasBoards: !!(t.boards && t.boards.length), noBoards: !(t.boards && t.boards.length) })), isDay: !d.isWear, isWear: !!d.isWear, hasBoard: !d.hero && !!(d.boards && d.boards.length), noBoard: !d.hero && !(d.boards && d.boards.length), hasMood: !!d.hero, noMood: !d.hero, tag1: (d.tags || [])[0], tag2: (d.tags || [])[1], tag3: (d.tags || [])[2], gridTop: (d.grid || []).slice(0, 2), gridBottom: (d.grid || []).slice(2, 3), hasCaption: !!d.caption, swatches: d.colors || ['var(--background-default)', 'var(--accent-light)', 'var(--accent-main)', 'var(--secondary-main)'], slots: (d.slots || []).map((s) => ({ ...s, noImage: !s.image, cutouts: s.image ? [s.image] : [] })) })),
+      days: (this.props.days || DAYS).map((d) => ({ ...d, isTable: !d.goodbye, isGoodbye: !!d.goodbye, hasNote: !!d.note, rows: (d.rows || []).map((r) => ({ ...r, rowClass: r.badge === 'Theme Night' ? 'itin-night' : '', hasBadge: !!r.badge, hasDesc: !!r.desc, hasTheme: !!r.theme })), themes: (d.themes || []).map((t) => ({ ...t, hasLink: !!t.linkHref, hasEvent: !!t.event, layoutClass: t.event ? 'wt-side' : '', boards: (t.boards || []).map((b) => ({ ...b, pad: b.fit === 'contain' ? '8% 6% 0' : '0', hasSrc: !!b.src, noSrc: !b.src })), hasBoards: !!(t.boards && t.boards.length), noBoards: !(t.boards && t.boards.length) })), isDay: !d.isWear, isWear: !!d.isWear, hasBoard: !d.hero && !!(d.boards && d.boards.length), noBoard: !d.hero && !(d.boards && d.boards.length), hasMood: !!d.hero, noMood: !d.hero, tag1: (d.tags || [])[0], tag2: (d.tags || [])[1], tag3: (d.tags || [])[2], gridTop: (d.grid || []).slice(0, 2), gridBottom: (d.grid || []).slice(2, 3), hasCaption: !!d.caption, swatches: d.colors || ['var(--background-default)', 'var(--accent-light)', 'var(--accent-main)', 'var(--secondary-main)'], slots: (d.slots || []).map((s) => ({ ...s, noImage: !s.image, cutouts: s.image ? [s.image] : [] })) })),
       villaPhotos: this.props.villaPhotos || VILLA_PHOTOS,
       framed: this.framed(),
       frameSrc: typeof location !== 'undefined' ? location.pathname + '?frame=1' : '',
