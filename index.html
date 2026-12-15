@@ -203,6 +203,8 @@
     .hero-bird-1 { width: 46px !important; } .hero-bird-2 { width: 32px !important; } .hero-bird-3 { width: 24px !important; }
     .hero-bird-4 { width: 38px !important; } .hero-bird-5 { width: 27px !important; } .hero-bird-6 { width: 20px !important; }
   }
+  /* Transportation: on phones the driver photo goes under the list */
+  @media (max-width: 760px) { .transport-grid { grid-template-columns: 1fr !important; } }
 </style>
 </helmet>
 
@@ -488,6 +490,30 @@
     <div data-reveal="">
       <h2 style="margin: 10px 0 0; font-family: 'Luxurious Script', cursive; font-size: clamp(64px, 11vw, 160px); font-weight: 400; color: var(--secondary-main); line-height: 1;">Weekend Itinerary</h2>
       <div style="font-size: clamp(12px, 1.2vw, 15px); letter-spacing: 0.3em; text-transform: uppercase; color: var(--secondary-main); margin-top: clamp(14px, 2vh, 22px);">January 14–17, 2027</div>
+    </div>
+  </section>
+
+  <section data-screen-label="Transportation" class="transport" style="min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; background: var(--background-default); color: var(--secondary-main); padding: clamp(48px, 8vh, 100px) clamp(22px, 7vw, 120px);">
+    <h2 data-reveal="" style="margin: 0 0 clamp(20px, 4vh, 48px); text-align: center; font-family: 'Luxurious Script', cursive; font-weight: 400; font-size: clamp(46px, min(13vw, 7.5vw + 24px), 120px); line-height: 1;">Transportation</h2>
+    <div class="transport-grid" style="display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; max-width: 1400px; width: 100%; margin: 0 auto; font-size: clamp(16px, 1.55vw, 22px); line-height: 1.45;">
+      <div data-reveal="">
+        <div style="text-decoration: underline; text-underline-offset: 3px; text-transform: uppercase;">Thursday, January 14, 2027</div>
+        <p style="margin: 0;">Arrive at Los Cabos International Airport (SJD) around 2pm</p>
+        <p style="margin: 1.1em 0 0;">Welcome to Cabo!</p>
+        <ul style="margin: 0; padding-left: 1.4em;">
+          <li>Immigration – Have your passport ready.</li>
+          <li>Baggage Claim – Collect your checked luggage.</li>
+          <li>Customs – Proceed through luggage screening and possible inspection.</li>
+          <li>Airport Exit – Head outside Terminal 2 to meet our driver.</li>
+        </ul>
+        <div style="margin-top: 1.1em; text-decoration: underline; text-underline-offset: 3px;">Finding Our Driver</div>
+        <ul style="margin: 0; padding-left: 1.4em;">
+          <li>Our driver will be waiting outside Terminal 2, next to Fisherman’s Airport Bar, under shades 9 &amp; 10 (there are 13 total).</li>
+          <li>Look for a sign that says “Katlin”.</li>
+        </ul>
+        <p style="margin: 1.1em 0 0;">Next stop, Casa de Kat! ♡</p>
+      </div>
+      <img data-reveal="" src="assets/transport/driver.jpeg" alt="Our driver holding a pink star sign that says Katlin, beside a white passenger van outside the airport" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1400 / 788; object-fit: cover;">
     </div>
   </section>
 
